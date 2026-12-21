@@ -1,91 +1,172 @@
 import { useEffect, useRef, useState } from 'react';
 import { getToday, nextQuestion, sendGuess } from '../api.js';
+import { FEEDBACK_EMAIL } from '../brand.js';
+import { LEVELS, levelOf } from '../levels.js';
+import Recap from './Recap.jsx';
 
-export default function Game() {
+const SECONDS = 30;
+
+const Hud = ({ n, count, total }) => (
+  <div className="hud">
+    <span>Question {n} of {count}</span>
+    <span>Altitude {total.toLocaleString()} ft</span>
+  </div>
+);
+
+export default function Game({ token, onFly }) {
   const [data, setData] = useState(null);
+  const [phase, setPhase] = useState('home'); // home, takeoff, question, result, done
   const [question, setQuestion] = useState(null);
-  const [secondsLeft, setSecondsLeft] = useState(30);
+  const [secondsLeft, setSecondsLeft] = useState(SECONDS);
   const [answer, setAnswer] = useState('');
   const [result, setResult] = useState(null);
   const [error, setError] = useState('');
   const sending = useRef(false);
 
+  function finish(guesses) {
+    onFly(levelOf(Math.max(0, ...guesses.map(g => g.altitude)))); // sky shows your best answer
+    setPhase('done');
+  }
+
   useEffect(() => {
-    getToday().then(setData).catch(err => setError(err.message));
+    getToday().then(d => {
+      setData(d);
+      if (d.guesses.length >= d.count) finish(d.guesses);
+    }).catch(err => setError(err.message));
   }, []);
 
   // Countdown for the open question
   useEffect(() => {
-    if (!question || result) return;
+    if (phase !== 'question') return;
     const end = Date.now() + question.msLeft;
     const id = setInterval(
       () => setSecondsLeft(Math.max(0, Math.ceil((end - Date.now()) / 1000))), 200);
     return () => clearInterval(id);
-  }, [question, result]);
+  }, [phase, question]);
 
   // At zero, send whatever has been typed
   useEffect(() => {
-    if (secondsLeft === 0) submit();
+    if (phase === 'question' && secondsLeft === 0) submit();
   }, [secondsLeft]);
 
   async function next() {
     try {
       const d = await nextQuestion();
       setData(old => ({ ...old, guesses: d.guesses }));
-      setQuestion(d.prompt ? { ...d.prompt, msLeft: d.msLeft } : null);
-      setSecondsLeft(Math.ceil((d.msLeft ?? 30000) / 1000));
+      if (!d.prompt) return finish(d.guesses);
+      setQuestion({ ...d.prompt, msLeft: d.msLeft });
+      setSecondsLeft(Math.ceil(d.msLeft / 1000));
       setAnswer('');
       setResult(null);
       setError('');
       sending.current = false;
+      onFly(1);
+      setPhase('question');
     } catch (err) {
       setError(err.message);
+      setPhase('home');
     }
+  }
+
+  function start() {
+    if (data.guesses.length) return next();
+    setPhase('takeoff');
+    setTimeout(next, 2500);
   }
 
   async function submit(e) {
     e?.preventDefault();
-    if (!question || sending.current) return;
+    if (phase !== 'question' || sending.current) return;
     if (e && !answer.trim()) return;
     sending.current = true;
     try {
       const r = await sendGuess(question._id, answer);
       setResult(r);
       setData(old => ({ ...old, guesses: [...old.guesses, { prompt: question._id, altitude: r.altitude }] }));
-      setError('');
+      onFly(levelOf(r.altitude));
+      setPhase('result');
     } catch (err) {
       sending.current = false;
       setError(err.message);
     }
   }
 
-  if (!data) return <p>{error || 'Loading…'}</p>;
+  if (phase === 'done') return <Recap token={token} />;
+  if (!data) return <section className="ticket">{error || 'Loading…'}</section>;
+
   const answered = data.guesses.length;
   const total = data.guesses.reduce((sum, g) => sum + g.altitude, 0);
-  const finished = answered >= data.count;
-  const open = question && !result;
 
-  return (
-    <section>
-      <p>Altitude: {total} ft</p>
-      {question && (
+  if (phase === 'home') {
+    return (
+      <section className="ticket">
+        <h2>Today’s Flight Plan</h2>
+        <ol className="rules">
+          <li>{data.count} questions, {SECONDS} seconds each.</li>
+          <li>Name something that fits. The rarer your answer, the higher you climb.</li>
+          <li>Common answers barely clear the chapel. Rare ones break the clouds, and the rarest reach space.</li>
+          <li>One try per question. Run out the clock and you’ve been rolled.</li>
+        </ol>
+        <p className="note">
+          Still in development! Send feedback or bugs to{' '}
+          <a href={`mailto:${FEEDBACK_EMAIL}`}>{FEEDBACK_EMAIL}</a>.
+        </p>
+        {error && <p role="alert" className="error">{error}</p>}
+        <button className="btn" onClick={start}>
+          {answered ? `Resume flight (question ${answered + 1})` : 'Roll ’Yers!'}
+        </button>
+      </section>
+    );
+  }
+
+  if (phase === 'takeoff') {
+    return (
+      <section className="ticket takeoff">
+        <h2>Getting Ready for Takeoff<span className="dots" /></h2>
+      </section>
+    );
+  }
+
+  if (phase === 'question') {
+    return (
+      <section className="ticket">
+        <Hud n={answered + 1} count={data.count} total={total} />
+        <h2 className="q">{question.text}</h2>
+        <div className={`timer ${secondsLeft <= 10 ? 'low' : ''}`}>
+          <span className="clock" role="timer">{secondsLeft}</span>
+          <div className="gauge"><i style={{ width: `${(secondsLeft / SECONDS) * 100}%` }} /></div>
+        </div>
         <form onSubmit={submit}>
-          <p>Question {result ? answered : answered + 1} of {data.count}</p>
-          {open && <p role="timer">{secondsLeft} seconds left</p>}
-          <label>{question.text} <input key={question._id} autoFocus value={answer}
-            onChange={e => setAnswer(e.target.value)} disabled={!open || secondsLeft === 0} /></label>
-          {open && <button>Lock in answer</button>}
+          <input autoFocus value={answer} placeholder="Type your answer"
+            onChange={e => setAnswer(e.target.value)} disabled={secondsLeft === 0} />
+          <button className="btn">Lock it in</button>
         </form>
+        {error && <p role="alert" className="error">{error}</p>}
+      </section>
+    );
+  }
+
+  const level = levelOf(result.altitude);
+  const last = answered >= data.count;
+  return (
+    <section className={`ticket ${level >= 5 ? 'shake' : ''}`}>
+      <Hud n={answered} count={data.count} total={total} />
+      {result.altitude > 0 ? (
+        <>
+          <h2 className="banner pop" data-level={level}>{LEVELS[level].name}{level >= 4 ? '!' : ''}</h2>
+          <p className="big">{result.answer}</p>
+          <p className="gain">+{result.altitude} ft</p>
+        </>
+      ) : (
+        <>
+          <h2 className="banner pop" data-level={0}>You’ve been rolled.</h2>
+          <p>{result.timedOut ? 'Time ran out.' : 'That one isn’t on the list.'} Let’s take a nap and rally!</p>
+        </>
       )}
-      {result && (
-        <p>{result.correct ? `${result.answer}: +${result.altitude} ft`
-          : result.timedOut ? 'Time ran out: 0 ft' : 'Not on the list: 0 ft'}</p>
-      )}
-      {!open && !finished && (
-        <button onClick={next}>{answered ? 'Next question' : 'Start the 30-second clock'}</button>
-      )}
-      {finished && <p>Flight complete. Come back tomorrow.</p>}
-      {error && <p role="alert">{error}</p>}
+      {result.funFact && <aside className="fact"><strong>Fun fact:</strong> {result.funFact}</aside>}
+      <button className="btn" onClick={() => (last ? finish(data.guesses) : next())}>
+        {last ? 'See my flight report' : 'Next question'}
+      </button>
     </section>
   );
 }

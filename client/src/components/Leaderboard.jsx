@@ -11,9 +11,13 @@ export default function Leaderboard({ token }) {
   }, [token]);
 
   return (
-    <section>
-      <h2>Today’s highest flyers</h2>
-      <ol>{rows.map(r => <li key={r.username}>{r.username}: {r.total} ft</li>)}</ol>
+    <section className="ticket">
+      <h2>Today’s Highest Flyers</h2>
+      <ol className="board">
+        {rows.map(r => (
+          <li key={r.username}><span>{r.username}</span><b>{r.total.toLocaleString()} ft</b></li>
+        ))}
+      </ol>
     </section>
   );
 }

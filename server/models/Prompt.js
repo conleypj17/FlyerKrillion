@@ -9,7 +9,7 @@ const answer = new mongoose.Schema({
 export default mongoose.model('Prompt', new mongoose.Schema({
   slug: { type: String, unique: true, sparse: true },
   text: { type: String, required: true, unique: true },
-  funFact: { type: String, default: '' },
+  funFact: String,
   answers: [answer],
   active: { type: Boolean, default: true },
   lastUsed: { type: String, default: '' }

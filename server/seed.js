@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises';
 import Prompt from './models/Prompt.js';
 import { normalize } from './scoring.js';
 
-const TIERS = { common: 30, medium: 15, rare: 5, one_in_a_krillion: 1 }; // starting pick counts
+const TIERS = { common: 30, medium: 15, rare: 5, moonshot: 1, one_in_a_krillion: 1 }; // starting pick counts
 
 // Checks the whole file before anything is written
 function parse(questions) {
@@ -11,8 +11,7 @@ function parse(questions) {
     if (!q.id || !q.question || ids.has(q.id)) throw new Error(`Missing or repeated id: ${q.id}`);
     ids.add(q.id);
     const seen = new Set();
-    const { fun_fact: funFact = '', ...tiers } = q.answers ?? {};
-    if (typeof funFact !== 'string') throw new Error(`${q.id}: fun_fact must be a string`);
+    const { fun_fact, ...tiers } = q.answers ?? {};
     const answers = Object.entries(tiers).flatMap(([tier, entries]) => {
       if (!TIERS[tier]) throw new Error(`${q.id}: unknown tier "${tier}"`);
       return entries.map(entry => {
@@ -25,7 +24,7 @@ function parse(questions) {
       });
     });
     if (!answers.length) throw new Error(`${q.id}: no answers`);
-    return { slug: q.id, text: q.question, funFact, answers };
+    return { slug: q.id, text: q.question, funFact: q.funFact ?? fun_fact, answers };
   });
 }
 

@@ -1,4 +1,4 @@
-# Rare Flyer
+# FlyerKrillion
 A University of Dayton rare-answer trivia game (MongoDB, Express, React, Node).
 
 ## Run
@@ -17,4 +17,4 @@ Open http://localhost:8080
 - Socket.IO event "leaderboard" (token in handshake auth)
 
 ## Not built yet
-Timer, admin question entry, login rate limiting, visual design.
+Admin question entry, login rate limiting, visual design.
