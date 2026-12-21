@@ -1,30 +1,49 @@
+import { readFile } from 'node:fs/promises';
 import Prompt from './models/Prompt.js';
+import { normalize } from './scoring.js';
 
-// Earlier names are treated as more common
-const list = (...names) => names.map((text, i) => ({ text, picks: (names.length - i) * 10 }));
+const TIERS = { common: 30, medium: 15, rare: 5, one_in_a_krillion: 1 }; // starting pick counts
 
-// SAMPLE DATA: replace with the real UD question bank
-const samples = [
-  {
-    text: 'Name a UD residence hall or complex',
-    answers: [
-      { text: 'Marycrest', aliases: ['Marycrest Complex'], picks: 40 },
-      { text: 'Stuart', aliases: ['Stuart Complex', 'Stuart Hall'], picks: 30 },
-      { text: 'Founders', aliases: ['Founders Hall'], picks: 20 },
-      { text: 'Marianist', aliases: ['Marianist Hall'], picks: 10 }
-    ]
-  },
-  { text: 'Test: name a planet', answers: list('Earth', 'Mars', 'Jupiter', 'Saturn', 'Venus', 'Mercury', 'Uranus', 'Neptune') },
-  { text: 'Test: name a day of the week', answers: list('Monday', 'Friday', 'Sunday', 'Saturday', 'Tuesday', 'Wednesday', 'Thursday') },
-  { text: 'Test: name a color of the rainbow', answers: list('Red', 'Blue', 'Green', 'Yellow', 'Orange', 'Violet', 'Indigo') },
-  { text: 'Test: name a season', answers: list('Summer', 'Winter', 'Spring', 'Fall') },
-  { text: 'Test: name a month', answers: list('January', 'December', 'June', 'July', 'May', 'October', 'March', 'April', 'August', 'September', 'November', 'February') },
-  { text: 'Test: name a continent', answers: list('Africa', 'Asia', 'Europe', 'North America', 'South America', 'Australia', 'Antarctica') }
-];
+// Checks the whole file before anything is written
+function parse(questions) {
+  const ids = new Set();
+  return questions.map(q => {
+    if (!q.id || !q.question || ids.has(q.id)) throw new Error(`Missing or repeated id: ${q.id}`);
+    ids.add(q.id);
+    const seen = new Set();
+    const { fun_fact: funFact = '', ...tiers } = q.answers ?? {};
+    if (typeof funFact !== 'string') throw new Error(`${q.id}: fun_fact must be a string`);
+    const answers = Object.entries(tiers).flatMap(([tier, entries]) => {
+      if (!TIERS[tier]) throw new Error(`${q.id}: unknown tier "${tier}"`);
+      return entries.map(entry => {
+        const [text, ...aliases] = entry.split('|').map(s => s.trim());
+        for (const name of new Set([text, ...aliases].map(normalize))) {
+          if (!name || seen.has(name)) throw new Error(`${q.id}: blank or repeated answer "${entry}"`);
+          seen.add(name);
+        }
+        return { text, aliases, picks: TIERS[tier] };
+      });
+    });
+    if (!answers.length) throw new Error(`${q.id}: no answers`);
+    return { slug: q.id, text: q.question, funFact, answers };
+  });
+}
 
-// Adds any missing sample without touching existing questions
 export async function seed() {
-  await Prompt.bulkWrite(samples.map(s => ({
-    updateOne: { filter: { text: s.text }, update: { $setOnInsert: s }, upsert: true }
-  })));
+  const file = new URL('./data/questions.json', import.meta.url);
+  const questions = parse(JSON.parse(await readFile(file, 'utf8')));
+
+  for (const q of questions) {
+    const doc = await Prompt.findOne({ slug: q.slug })
+      ?? await Prompt.findOne({ text: q.text }) ?? new Prompt();
+    const old = new Map(doc.answers.map(a => [normalize(a.text), a]));
+    const answers = q.answers.map(a => {
+      const prev = old.get(normalize(a.text));
+      return prev ? { ...a, _id: prev._id, picks: prev.picks } : a; // keep real pick counts
+    });
+    doc.set({ ...q, answers, active: true });
+    await doc.save();
+  }
+  // Questions removed from the file are retired, not deleted
+  await Prompt.updateMany({ slug: { $nin: questions.map(q => q.slug) } }, { active: false });
 }

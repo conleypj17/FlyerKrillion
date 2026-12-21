@@ -1,0 +1,1082 @@
+[
+  {
+    "id": "a10-schools",
+    "question": "Name a full member school of the Atlantic 10",
+    "source": "https://atlantic10.com (2026-27 basketball pairings)",
+    "answers": {
+      "common": [
+        "Dayton|UD|University of Dayton",
+        "VCU|Virginia Commonwealth",
+        "Saint Louis|SLU|St. Louis"
+      ],
+      "medium": [
+        "Richmond",
+        "George Washington|GW|GWU",
+        "George Mason|GMU",
+        "Loyola Chicago|Loyola",
+        "St. Bonaventure|Saint Bonaventure|Bonaventure",
+        "Saint Joseph's|St. Joseph's|St. Joe's",
+        "Davidson"
+      ],
+      "rare": [
+        "Duquesne",
+        "La Salle",
+        "Rhode Island|URI"
+      ],
+      "one_in_a_krillion": [
+        "Fordham"
+      ],
+      "fun_fact": "Fordham is the only Atlantic 10 member located in New York City."
+    }
+  },
+  {
+    "id": "a10-states",
+    "question": "Name a state (or district) that has an Atlantic 10 school",
+    "source": "Derived from the A-10 member list",
+    "answers": {
+      "common": [
+        "Ohio|OH",
+        "Virginia|VA",
+        "Pennsylvania|PA"
+      ],
+      "medium": [
+        "New York|NY",
+        "Missouri|MO",
+        "Illinois|IL",
+        "Washington DC|DC|District of Columbia"
+      ],
+      "rare": [
+        "Rhode Island|RI"
+      ],
+      "one_in_a_krillion": [
+        "North Carolina|NC"
+      ],
+      "fun_fact": "Davidson is the only Atlantic 10 school in North Carolina, making NC the league's deepest-cut state answer."
+    }
+  },
+  {
+    "id": "general-01-light-beer",
+    "question": "Name a type of light beer",
+    "source": "https://www.nielseniq.com (2026 U.S. light beer sales); https://www.beeradvocate.com (accessed 2026-12-21)",
+    "answers": {
+      "common": [
+        "Bud Light|BudLight|Bud Lite|Budlight",
+        "Coors Light|Coors Lite|Coors",
+        "Miller Lite|Miller Light",
+        "Michelob Ultra|Michelob Ultra Light|Mich Ultra|Ultra",
+        "Busch Light|Busch Lite|Busch",
+        "Natural Light|Natty Light|Natty|Natural Lite|Natty Lite"
+      ],
+      "medium": [
+        "Keystone Light|Keystone Lite|Keystone|Key Light",
+        "Corona Light|Corona Lite",
+        "Yuengling Light|Yuengling Lite|Yuengling Light Lager",
+        "Amstel Light|Amstel Lite",
+        "Labatt Blue Light|Labatt Light|Labatt Blue Lite",
+        "Bud Light Lime|Bud Light Lime-A-Rita|Lime-A-Rita"
+      ],
+      "rare": [
+        "Milwaukee's Best Light|Milwaukee's Best Lite|Beast Light|Milwaukee's Best",
+        "Old Milwaukee Light|Old Milwaukee Lite",
+        "Genesee Light|Genesee Lite|Genny Light",
+        "Hamm's Light|Hamm's Lite|Hamms Light",
+        "Schaefer Light|Schaefer Lite",
+        "Rolling Rock Light|Rolling Rock Lite",
+        "Icehouse Light|Icehouse Lite",
+        "Schlitz Light|Schlitz Lite",
+        "Olympia Light|Olympia Lite",
+        "Rainier Light|Rainier Lite"
+      ],
+      "one_in_a_krillion": [
+        "Meister Brau Light|Meister Brau Lite"
+      ],
+      "fun_fact": "Meister Brau was a Chicago brand acquired by Miller in 1972; Miller later used it to help develop Miller Lite."
+    }
+  },
+  {
+    "id": "general-02-hard-liquor",
+    "question": "Name a type of hard liquor",
+    "source": "https://nielseniq.com (2026 U.S. spirits sales); https://grokipedia.com/page/Rumple_Minze (Rumpleminze, accessed 2026-12-21)",
+    "answers": {
+      "common": [
+        "Tito's|Titos|Tito's Vodka|Titos Vodka",
+        "Jack Daniel's|Jack Daniels|Jack|JD|Jack Daniel's Tennessee Whiskey",
+        "Captain Morgan|Captain|Capt Morgan|Captain Morgan Spiced Rum",
+        "Fireball|Fireball Cinnamon Whisky|Fireball Whisky",
+        "Smirnoff|Smirnoff Vodka",
+        "Jose Cuervo|José Cuervo|Cuervo|Jose Cuervo Tequila"
+      ],
+      "medium": [
+        "Bacardi|Bacardí|Bacardi Rum",
+        "Crown Royal|Crown",
+        "Jameson|Jameson Irish Whiskey",
+        "Grey Goose|Grey Goose Vodka",
+        "Malibu|Malibu Rum",
+        "Jim Beam|Jim Beam Bourbon",
+        "Absolut|Absolut Vodka",
+        "Patrón|Patron|Patron Tequila",
+        "Jägermeister|Jagermeister|Jager|Jäger"
+      ],
+      "rare": [
+        "Rumpleminze|Rumple Minze|Rumplemintz|Rumple Minze Peppermint Schnapps|Peppermint Schnapps",
+        "Goldschläger|Goldschlager|Goldschläger",
+        "Everclear|Everclear Grain Alcohol",
+        "Burnett's|Burnetts|Burnett's Vodka",
+        "Skol|Skol Vodka",
+        "McCormick|McCormick Vodka",
+        "Fleischmann's|Fleischmanns|Fleischmann's Vodka",
+        "Nikolai|Nikolai Vodka",
+        "Popov|Popov Vodka",
+        "Ancient Age|Ancient Age Bourbon",
+        "Ten High|Ten High Bourbon"
+      ],
+      "one_in_a_krillion": [
+        "Jeppson's Malört|Jeppson's Malort|Malört|Malort"
+      ],
+      "fun_fact": "Jeppson's Malört is a famously bitter Chicago-style wormwood liqueur often treated as a local rite of passage."
+    }
+  },
+  {
+    "id": "general-03-wine",
+    "question": "Name a type of wine",
+    "source": "https://www.wineaustralia.com (2026 U.S. wine consumer survey); https://www.vinetur.com (2026 U.S. wine market data); https://www.wine-searcher.com (rarest wine grapes, accessed 2026-12-21); https://www.nytimes.com (Himbertscha, accessed 2026-12-21)",
+    "answers": {
+      "common": [
+        "Chardonnay",
+        "Cabernet Sauvignon|Cab|Cab Sauv|Cabernet",
+        "Merlot",
+        "Pinot Grigio|Pinot Gris",
+        "Sauvignon Blanc|Sauv Blanc|Sauvignon|Fume Blanc",
+        "Pinot Noir",
+        "Rosé|Rose|Pink wine",
+        "Prosecco",
+        "Moscato|Muscat",
+        "Barefoot|Barefoot Wine|Barefoot Cellars",
+        "Yellow Tail|Yellowtail|Yellow Tail Wine"
+      ],
+      "medium": [
+        "Albariño|Albarino",
+        "Chenin Blanc",
+        "Gamay",
+        "Zinfandel|Zin",
+        "Malbec",
+        "Syrah|Shiraz",
+        "Riesling",
+        "Tempranillo",
+        "Sangiovese",
+        "Nebbiolo",
+        "Grüner Veltliner|Gruner Veltliner",
+        "Viognier",
+        "Grenache",
+        "Mourvèdre|Mourvedre",
+        "Petit Verdot",
+        "Port|Porto",
+        "Sherry",
+        "Madeira",
+        "Vermouth",
+        "Lambrusco",
+        "Cava",
+        "Sauternes",
+        "Ice wine|Icewine|Eiswein"
+      ],
+      "rare": [
+        "Susumaniello|Susumaniello wine",
+        "Arbanne",
+        "Gringet",
+        "Caberlot",
+        "Trousseau",
+        "Jacquère|Jacquere",
+        "Savagnin",
+        "Furmint",
+        "Assyrtiko",
+        "Encruzado",
+        "Dafni",
+        "Malvasia Bianca|Malvasia",
+        "Petit Manseng",
+        "Gros Manseng",
+        "Pineau d'Aunis|Pineau d Aunis",
+        "Poulsard",
+        "Mondeuse",
+        "Vin Jaune|Vin Jaune (yellow wine)",
+        "Commandaria",
+        "Retsina",
+        "Marsala",
+        "Tokaji|Tokay",
+        "Pedro Ximénez|Pedro Ximenez|PX",
+        "Banyuls",
+        "Maury",
+        "Rivesaltes",
+        "Frontignan",
+        "Muscat Blanc à Petits Grains|Muscat Blanc a Petits Grains",
+        "Torrontés|Torrontes",
+        "Bonarda",
+        "Carmenère|Carmenere",
+        "Cinsault",
+        "Counoise",
+        "Picpoul|Picpoul de Pinet",
+        "Verdejo",
+        "Vermentino",
+        "Cortese",
+        "Arneis",
+        "Friulano",
+        "Ribolla Gialla",
+        "Schioppettino",
+        "Refosco",
+        "Teroldego",
+        "Lagrein",
+        "Blaufränkisch|Blaufrankisch",
+        "Zweigelt",
+        "St. Laurent|Saint-Laurent",
+        "Dornfelder",
+        "Silvaner",
+        "Scheurebe",
+        "Huxelrebe",
+        "Kerner",
+        "Müller-Thurgau|Muller-Thurgau",
+        "Rotgipfler",
+        "Zierfandler",
+        "Neuburger",
+        "Blauer Portugieser"
+      ],
+      "one_in_a_krillion": [
+        "Himbertscha|Himbertscha wine"
+      ],
+      "fun_fact": "Himbertscha is so rare that only about two acres remain in Austria, producing fewer than 800 bottles a year."
+    }
+  },
+  {
+    "id": "general-04-marvel-movie",
+    "question": "Name a Marvel movie",
+    "source": "https://marvelwatchorder.com/marvel-movies-box-office/ (2026 box office rankings); https://grokipedia.com/page/List_of_films_based_on_Marvel_Comics_publications (full release chronology); https://archive.org/details/fantastic-four-1994-unreleased (1994 unreleased film, accessed 2026-12-21)",
+    "answers": {
+      "common": [
+        "Avengers: Endgame|Avengers Endgame|Endgame",
+        "Avengers: Infinity War|Avengers Infinity War|Infinity War",
+        "Spider-Man: No Way Home|Spider-Man No Way Home|No Way Home",
+        "The Avengers|Marvel's The Avengers|Avengers (2012)",
+        "Black Panther",
+        "Iron Man",
+        "Deadpool & Wolverine|Deadpool and Wolverine|Deadpool 3",
+        "Captain America: Civil War|Civil War",
+        "Iron Man 3",
+        "Spider-Man: Far From Home|Far From Home"
+      ],
+      "medium": [
+        "Guardians of the Galaxy|Guardians of the Galaxy Vol. 1|GotG",
+        "Doctor Strange",
+        "Thor: Ragnarok|Ragnarok",
+        "Captain America: The Winter Soldier|The Winter Soldier",
+        "Ant-Man",
+        "Black Widow",
+        "Shang-Chi and the Legend of the Ten Rings|Shang-Chi",
+        "Eternals",
+        "The Marvels",
+        "X-Men|X-Men (2000)",
+        "Spider-Man|Spider-Man (2002)|Spider-Man 2002",
+        "Blade|Blade (1998)",
+        "Fantastic Four (2005)|Fantastic Four",
+        "Venom|Venom (2018)",
+        "Logan",
+        "Deadpool|Deadpool (2016)",
+        "X-Men: Days of Future Past|Days of Future Past",
+        "Spider-Man 2|Spider-Man 2 (2004)",
+        "Spider-Man 3|Spider-Man 3 (2007)",
+        "The Amazing Spider-Man",
+        "X2|X2: X-Men United",
+        "X-Men: First Class|First Class",
+        "X-Men: The Last Stand|The Last Stand",
+        "X-Men Origins: Wolverine|Origins: Wolverine",
+        "The Wolverine",
+        "X-Men: Apocalypse|Apocalypse",
+        "Dark Phoenix",
+        "Deadpool 2",
+        "Venom: Let There Be Carnage",
+        "Venom: The Last Dance",
+        "Spider-Man: Into the Spider-Verse|Into the Spider-Verse",
+        "Spider-Man: Across the Spider-Verse|Across the Spider-Verse",
+        "Big Hero 6"
+      ],
+      "rare": [
+        "Howard the Duck|Howard the Duck (1986)",
+        "The Punisher (1989)|Punisher (1989)",
+        "Captain America|Captain America (1990)|Captain America 1990",
+        "Man-Thing|Man-Thing (2005)",
+        "Elektra|Elektra (2005)",
+        "Daredevil|Daredevil (2003)",
+        "Ghost Rider|Ghost Rider (2007)",
+        "Ghost Rider: Spirit of Vengeance|Spirit of Vengeance",
+        "Punisher: War Zone|Punisher War Zone",
+        "The Punisher (2004)|Punisher (2004)",
+        "The New Mutants|New Mutants",
+        "Morbius",
+        "Madame Web",
+        "Kraven the Hunter",
+        "Fantastic Four (2015)|Fant4stic",
+        "Fantastic Four: Rise of the Silver Surfer|Rise of the Silver Surfer",
+        "Blade II",
+        "Blade: Trinity|Blade Trinity",
+        "Hulk|Hulk (2003)",
+        "The Incredible Hulk|Incredible Hulk (2008)"
+      ],
+      "one_in_a_krillion": [
+        "The Fantastic Four|Fantastic Four (1994)|Fantastic Four 1994|The Fantastic Four (1994 unreleased film)"
+      ],
+      "fun_fact": "The 1994 Fantastic Four film was never officially released; Marvel reportedly bought and tried to destroy the negative so the rights would not revert."
+    }
+  },
+  {
+    "id": "general-05-marvel-tv-show",
+    "question": "Name a Marvel TV show",
+    "source": "https://en.wikipedia.org/wiki/List_of_television_series_based_on_Marvel_Comics_publications (full live-action and animated catalog, accessed 2026-12-21); https://www.imdb.com (Marvel TV rankings); https://screenrant.com/marvel-superhero-cartoons-nobody-remembers/ (forgotten animated series); https://lostmediawiki.com (unaired pilots, accessed 2026-12-21)",
+    "answers": {
+      "common": [
+        "WandaVision|Wanda Vision",
+        "Loki",
+        "Daredevil|Marvel's Daredevil|Daredevil (Netflix)",
+        "Agents of S.H.I.E.L.D.|Agents of SHIELD|AoS|SHIELD",
+        "The Falcon and the Winter Soldier|Falcon and the Winter Soldier|FATWS",
+        "Jessica Jones|Marvel's Jessica Jones",
+        "The Punisher|Marvel's The Punisher|Punisher (Netflix)",
+        "Hawkeye",
+        "Moon Knight",
+        "She-Hulk: Attorney at Law|She-Hulk|She Hulk",
+        "X-Men: The Animated Series|X-Men TAS|X-Men (1992)|X-Men animated",
+        "Spider-Man: The Animated Series|Spider-Man TAS|Spider-Man (1994)",
+        "The Avengers: Earth's Mightiest Heroes|Avengers: EMH|Earth's Mightiest Heroes"
+      ],
+      "medium": [
+        "Ms. Marvel",
+        "Secret Invasion",
+        "Echo",
+        "Agatha All Along|Agatha: Coven of Chaos|Agatha",
+        "Ironheart",
+        "Luke Cage|Marvel's Luke Cage",
+        "Iron Fist|Marvel's Iron Fist",
+        "The Defenders|Marvel's The Defenders",
+        "Agent Carter|Marvel's Agent Carter",
+        "Runaways|Marvel's Runaways",
+        "Cloak & Dagger|Cloak and Dagger|Marvel's Cloak & Dagger",
+        "The Gifted",
+        "Legion",
+        "Helstrom",
+        "What If...?|What If|Marvel's What If",
+        "X-Men: Evolution",
+        "Spider-Man and His Amazing Friends|Spider-Man & His Amazing Friends",
+        "The Spectacular Spider-Man|Spectacular Spider-Man",
+        "Avengers Assemble",
+        "Ultimate Spider-Man",
+        "Guardians of the Galaxy (animated)|Guardians of the Galaxy series",
+        "Big Hero 6: The Series|Big Hero 6 series",
+        "M.O.D.O.K.|MODOK|Marvel's M.O.D.O.K.",
+        "Hit-Monkey|Marvel's Hit-Monkey",
+        "Blade: The Series|Blade series",
+        "Mutant X",
+        "The Incredible Hulk (1977)|The Incredible Hulk live-action|Incredible Hulk series",
+        "The Amazing Spider-Man (1977)|Amazing Spider-Man series"
+      ],
+      "rare": [
+        "Inhumans|Marvel's Inhumans",
+        "Wonder Man",
+        "Spider-Noir",
+        "VisionQuest|Vision Quest",
+        "Daredevil: Born Again|Daredevil Born Again",
+        "The New Fantastic Four|New Fantastic Four (1978)",
+        "Fred and Barney Meet the Thing|Fred and Barney Meet the Thing (1979)",
+        "Spider-Woman|Spider-Woman (1979)",
+        "Spider-Man (1981)|Spider-Man 1981 series",
+        "The Incredible Hulk (1982)|Incredible Hulk animated|Hulk 1982",
+        "Iron Man (1994)|Iron Man: The Animated Series",
+        "Fantastic Four (1994)|Fantastic Four 1994 animated",
+        "The Incredible Hulk (1996)|Incredible Hulk 1996",
+        "Silver Surfer|Silver Surfer: The Animated Series",
+        "Spider-Man Unlimited",
+        "Avengers: United They Stand|Avengers United They Stand",
+        "Spider-Man: The New Animated Series|Spider-Man MTV",
+        "Fantastic Four: World's Greatest Heroes|FF: WGH",
+        "Wolverine and the X-Men",
+        "Iron Man: Armored Adventures",
+        "The Super Hero Squad Show|Super Hero Squad",
+        "Marvel Anime: Iron Man|Marvel Anime Iron Man",
+        "Marvel Anime: Wolverine|Marvel Anime Wolverine",
+        "Marvel Anime: X-Men|Marvel Anime X-Men",
+        "Marvel Anime: Blade|Marvel Anime Blade",
+        "Marvel Disk Wars: The Avengers|Disk Wars",
+        "Marvel Future Avengers",
+        "Marvel's Spider-Man|Marvel Spider-Man (2017)",
+        "Pryde of the X-Men|Pryde of the X-Men (1989)",
+        "The Marvel Super Heroes|Marvel Super Heroes (1966)",
+        "The Fantastic Four (1967)|Fantastic Four 1967",
+        "Spider-Man (1967)|Spider-Man 1967",
+        "Spidey Super Stories",
+        "Ultraforce|Ultraforce (1995)",
+        "Night Man",
+        "Powers|Powers (2015)",
+        "The Young Astronauts|Young Astronauts (1985)"
+      ],
+      "one_in_a_krillion": [
+        "Power Pack|Power Pack (1991)|Power Pack pilot|Power Pack unaired pilot"
+      ],
+      "fun_fact": "Power Pack was a 1991 NBC pilot that never aired and never became a series, making it a lost Marvel TV artifact."
+    }
+  },
+  {
+    "id": "general-06-dwts-winner",
+    "question": "Name a Dancing with the Stars winner",
+    "source": "https://www.hollywoodreporter.com/lists/dancing-with-the-stars-winners-list/ (2026-11-25); https://www.tvline.com/lists/dancing-with-the-stars-winners-ranked-best-worst-dwts/ (2025-11-29)",
+    "answers": {
+      "common": [
+        "Charli D'Amelio|Charli DAmelio|Charli D Amelio|Charli D'Amelio",
+        "Alfonso Ribeiro|Alfonso Riberio|Alfonso Ribeiro",
+        "Jordan Fisher|Jordan Fischer",
+        "Laurie Hernandez|Laurie Hernández",
+        "Nyle DiMarco|Nyle Di Marco",
+        "Bindi Irwin|Bindi Erwin",
+        "Meryl Davis|Meryl Davies",
+        "Kristi Yamaguchi|Kristi Yamaguchi",
+        "Apolo Ohno|Apolo Anton Ohno|Apolo Ono",
+        "Donny Osmond|Donny Osmand",
+        "Nicole Scherzinger|Nicole Scherzinger",
+        "Jennifer Grey|Jennifer Gray"
+      ],
+      "medium": [
+        "Amber Riley|Amber Reilly",
+        "Rumer Willis|Rumor Willis",
+        "Melissa Rycroft|Melissa Ryecroft",
+        "Kellie Pickler|Kellie Pickler",
+        "Hines Ward|Hines Ward",
+        "J.R. Martinez|JR Martinez|J R Martinez",
+        "Shawn Johnson|Shawn Johnston",
+        "Brooke Burke|Brook Burke",
+        "Drew Lachey|Drew Lachey",
+        "Emmitt Smith|Emit Smith",
+        "Hannah Brown|Hanna Brown",
+        "Kaitlyn Bristowe|Kaitlyn Bristow",
+        "Iman Shumpert|Iman Shumpert",
+        "Xochitl Gomez|Xochitl Gómez",
+        "Joey Graziadei|Joey Grazadei",
+        "Robert Irwin|Robert Erwin",
+        "Ezra Frech|Ezra Frech"
+      ],
+      "rare": [
+        "Kelly Monaco|Kelly Monaco",
+        "Hélio Castroneves|Helio Castroneves|Helio Castroneves",
+        "Donald Driver|Donald Driver",
+        "Adam Rippon|Adam Rippon",
+        "Rashad Jennings|Rashad Jennings"
+      ],
+      "one_in_a_krillion": [
+        "Bobby Bones|Bobby Bones"
+      ],
+      "fun_fact": "Bobby Bones won Season 27 with pro partner Sharna Burgess, one of the most controversial wins in Dancing with the Stars history."
+    }
+  },
+  {
+    "id": "general-07-reason-to-skip-class",
+    "question": "Name a reason to skip class",
+    "source": "https://www.udayton.edu/life/things-to-do/index.php (student life/traditions, accessed 2026-12-21); user-provided UD student lore for Blue Beer Day/Blue Beer",
+    "answers": {
+      "common": [
+        "Sick|Ill|Illness|Feeling sick|Not feeling well|Under the weather",
+        "Overslept|Slept through|Slept in|Woke up late|Missed alarm",
+        "Hangover|Hungover|Hung over|Too hungover",
+        "Too tired|Tired|Exhausted|Need sleep|Didn't sleep"
+      ],
+      "medium": [
+        "Mental health day|Mental health|Need a mental break|Burnout",
+        "Family emergency|Family issue|Family matter",
+        "Doctor's appointment|Doctor appointment|Medical appointment|Dentist appointment",
+        "Work|Job|Shift|Work conflict",
+        "Weather|Snow|Rain|Bad weather|Cold",
+        "Travel|Out of town|Road trip|Vacation",
+        "Party|Daydrink|Going out|Social plans",
+        "Class is pointless|Don't need to go|Nothing important today|Already know the material"
+      ],
+      "rare": [
+        "Overslept after a nap|Accidental nap|Long nap",
+        "Parking was impossible|Couldn't find parking|No parking",
+        "Bus was late|Shuttle was late|Missed the bus",
+        "Couldn't find the classroom|Wrong building|Lost on campus",
+        "Professor cancelled|Class cancelled|Thought class was cancelled",
+        "Forgot assignment|Not prepared|Didn't do the reading",
+        "Advisor meeting|Office hours|Club meeting",
+        "Food coma|Too full|Went to get food"
+      ],
+      "one_in_a_krillion": [
+        "Blue Beer Day|Blue Beer|Blue Beer Day (UD)|Blue Beer (UD)"
+      ],
+      "fun_fact": "UD Students know the deal."
+    }
+  },
+  {
+    "id": "general-08-drinking-game",
+    "question": "Name a drinking game",
+    "source": "https://en.wikipedia.org/wiki/List_of_drinking_games (accessed 2026-12-21); https://www.collegepartyguru.com/drinking-games (accessed 2026-12-21)",
+    "answers": {
+      "common": [
+        "Beer Pong|Beerpong|Beirut",
+        "Flip Cup|Flipcup",
+        "Kings|Kings Cup|Circle of Death|Ring of Fire",
+        "Never Have I Ever|Never Ever",
+        "Truth or Dare|Truth or Drink"
+      ],
+      "medium": [
+        "Power Hour|Powerhour",
+        "Century Club|Century",
+        "Edward Fortyhands|Edward 40 Hands",
+        "Thunderstruck",
+        "Beer Die|Beer Die",
+        "Rage Cage|Ragecage",
+        "Boat Race|Boatrace",
+        "Quarters",
+        "Fuck the Dealer|F*** the Dealer|FTD",
+        "Asshole|President|Scum",
+        "Ride the Bus|Ride the Bus",
+        "Hi-Lo|High Low|Higher or Lower",
+        "Waterfall",
+        "Seven Eleven|7-11|Sevens",
+        "Sink the Bismarck|Sink the Bismark",
+        "Die|Dice|Die (with dice)|Dice game|Roll the dice"
+      ],
+      "rare": [
+        "Roxanne|Roxanne game",
+        "Landmine|Landmine game",
+        "Casey|Casey game",
+        "Bizkit|Bizkit game",
+        "Bear Pong|Bearpong",
+        "Buffalo|Buffalo Club",
+        "Chandelier|Chandelier game",
+        "Dizzy Bat|Dizzy Bat race",
+        "Irish Poker|Irish Poker",
+        "Mexican|Mexican game",
+        "Paranoia|Paranoia game",
+        "Spoons|Drunken Spoons",
+        "Stump|Stump game",
+        "Up Jenkins|Up Jenkins",
+        "Bop|Bop It|Bop drinking game|Bop game"
+      ],
+      "one_in_a_krillion": [
+        "Fuzzy Duck|Fuzzy Duck game|Fuzzy Duck drinking game"
+      ],
+      "fun_fact": "Fuzzy Duck is a tongue-twister drinking game where players say 'fuzzy duck' and reverse to 'ducky fuzz'; mistakes cost drinks."
+    }
+  },
+  {
+    "id": "general-09-college-major",
+    "question": "Name a college major",
+    "source": "https://nces.ed.gov/ipeds/cipcode/ (CIP 2020 classification, all degree fields, accessed 2026-12-21); https://www.collegeboard.org (most popular majors, accessed 2026-12-21); https://www.usnews.com/education/best-colleges (rare majors, accessed 2026-12-21)",
+    "answers": {
+      "common": [
+        "Business|Business Administration|General Business",
+        "Nursing|Nursing (BSN)",
+        "Engineering|General Engineering",
+        "Biology|Biology (BS)",
+        "Psychology|Psychology (BA/BS)",
+        "Education|Elementary Education|Secondary Education|Teaching",
+        "Accounting",
+        "Marketing",
+        "Computer Science|CS|Comp Sci",
+        "Communications|Communication Studies|Communication",
+        "Economics",
+        "Political Science|Poli Sci|Politics"
+      ],
+      "medium": [
+        "Mechanical Engineering|Mech E|Mechanical Eng",
+        "Electrical Engineering|EE|Electrical Eng",
+        "Civil Engineering|Civil Eng",
+        "Chemical Engineering|Chem E|Chemical Eng",
+        "Aerospace Engineering|Aero|Aerospace Eng",
+        "Computer Engineering|Comp E",
+        "Biochemistry",
+        "Chemistry",
+        "Physics",
+        "Mathematics|Math",
+        "Statistics|Stats",
+        "History",
+        "English|English Literature",
+        "Sociology",
+        "Finance",
+        "Management|Business Management",
+        "International Business|International Business (IB)",
+        "Supply Chain Management|SCM|Supply Chain",
+        "Information Systems|MIS|Management Information Systems",
+        "Data Science",
+        "Cybersecurity|Cyber Security|Information Security",
+        "Art|Studio Art|Fine Arts",
+        "Music",
+        "Theatre|Theater|Drama",
+        "Graphic Design",
+        "Journalism",
+        "Public Relations|PR",
+        "Criminal Justice|Criminology|Criminal Justice/Criminology",
+        "Social Work",
+        "Exercise Science|Kinesiology|Exercise Physiology",
+        "Health Sciences|Health Science|Public Health",
+        "Neuroscience",
+        "Environmental Science|Environmental Studies",
+        "Architecture",
+        "Philosophy",
+        "Spanish|Spanish Language",
+        "French|French Language",
+        "German|German Language",
+        "Anthropology",
+        "Sports Management|Sport Management|Sports Administration",
+        "Hospitality Management|Hospitality",
+        "Pharmacy|PharmD",
+        "Physical Therapy|PT",
+        "Pre-Med|Premed|Pre-Medical",
+        "Pre-Law|Prelaw",
+        "Undecided|Undeclared|General Studies",
+        "Liberal Arts|Liberal Studies",
+        "Geology|Earth Science",
+        "Astronomy|Astrophysics"
+      ],
+      "rare": [
+        "Mortuary Science|Funeral Service|Funeral Science",
+        "Actuarial Science|Actuary Science",
+        "Petroleum Engineering|Petroleum Eng",
+        "Mining Engineering|Mining Eng",
+        "Nuclear Engineering|Nuclear Eng",
+        "Marine Biology",
+        "Fashion Merchandising|Fashion Design",
+        "Equine Science|Equine Studies",
+        "Turfgrass Management|Turf Management",
+        "Brewing Science|Fermentation Science|Brewing",
+        "Viticulture and Enology|Enology|Viticulture",
+        "Paper Science|Paper Science and Engineering",
+        "Packaging Science|Packaging Engineering",
+        "Wood Science|Wood Products",
+        "Poultry Science",
+        "Dairy Science|Dairy Management",
+        "Wildlife Management|Wildlife Biology|Wildlife Ecology",
+        "Music Therapy",
+        "Egyptology|Egyptian Studies",
+        "Classical Studies|Classics",
+        "Medieval Studies|Medieval History",
+        "Linguistics",
+        "Library Science|Library and Information Science",
+        "Museum Studies|Museology",
+        "Scenic Design|Set Design",
+        "Dance|Dance Performance",
+        "Ceramics|Ceramic Arts",
+        "Glassblowing|Glass Arts",
+        "Textile Design|Textile Science",
+        "Entomology",
+        "Horology|Watchmaking|Watch and Clock Making",
+        "Golf Management|Professional Golf Management",
+        "Casino Management|Gaming Management",
+        "Fire Science|Fire Administration|Fire Protection Engineering",
+        "Homeland Security|Emergency Management",
+        "Paralegal Studies|Legal Studies",
+        "Court Reporting",
+        "Sign Language Interpreting|ASL Interpreting",
+        "Sonography|Diagnostic Medical Sonography|Ultrasound",
+        "Radiation Therapy",
+        "Respiratory Therapy",
+        "Histotechnology|Histotechnology",
+        "Cytotechnology",
+        "Occupational Therapy|OT",
+        "Optometry|Pre-Optometry",
+        "Chiropractic|Pre-Chiropractic",
+        "Podiatry|Pre-Podiatry",
+        "Veterinary Science|Pre-Veterinary|Animal Science",
+        "Agriculture|Agribusiness|Agricultural Science",
+        "Forestry|Forest Management",
+        "Meteorology|Atmospheric Science",
+        "Oceanography|Marine Science"
+      ],
+      "one_in_a_krillion": [
+        "Puppetry|Puppetry Arts|Puppet Arts"
+      ],
+      "fun_fact": "The University of Connecticut offers the only BFA in puppetry in the United States."
+    }
+  },
+  {
+    "id": "ud-01-residence-halls",
+    "question": "Name a current or former University of Dayton residence hall",
+    "source": "https://udayton.edu/life/housing/on-campus/index.php; https://libguides.udayton.edu/c.php?g=15315&p=82737 (accessed 2026-12-21)",
+    "answers": {
+      "common": [
+        "Marycrest|Marycrest Complex|Marycrest Hall",
+        "Stuart|Stuart Complex|Stuart Hall",
+        "Marianist|Marianist Hall"
+      ],
+      "medium": [
+        "Founders|Founders Hall"
+      ],
+      "rare": [
+        "St. Mary's|St Mary's|St. Marys|St Marys|Saint Mary's|St. Mary's Hall|St Mary's Hall|St Marys Hall|Saint Mary's Hall",
+        "St. Joseph's|St Joseph's|St. Josephs|St Josephs|Saint Joseph's|St. Joseph Hall|St Joseph Hall|St. Joseph's Hall|St Joseph's Hall|Saint Joseph Hall"
+      ],
+      "one_in_a_krillion": [
+        "Alumni House|UD Alumni House"
+      ],
+      "fun_fact": "UD's Alumni House used to house students in the 1960s and 1970s, but now serves as a venue for alumni events and receptions."
+    }
+  },
+  {
+    "id": "ud-02-bars-clubs-fun-spots",
+    "question": "Name a bar, club, or fun spot at or right next to the University of Dayton campus",
+    "source": "https://www.udayton.edu/life/things-to-do/index.php; https://www.yelp.com/search?find_desc=bars&find_loc=University+of+Dayton (accessed 2026-12-21)",
+    "answers": {
+      "common": [
+        "Flanagan's|Flanagans|Flanagan's Pub|Flanagans Pub|Flanny's|Flannys",
+        "Lil Rudy's on Brown|Lil Rudys on Brown|Lil Rudy's|Lil Rudys|Bargos|Bargo's",
+        "Timothy's Bar and Grill|Timothy's|Timothys|Tim's|Tims"
+      ],
+      "medium": [
+        "Milano's|Milanos|Club Milano's|Club Milanos|Club Milly's|Club Millys",
+        "Rusty Taco",
+        "Fieldhouse|The Fieldhouse"
+      ],
+      "rare": [
+        "Kramer's|Kramers",
+        "Club Evolution|Club Evo|Evolution",
+        "Don Juan's|Don Juans|Don Juan"
+      ],
+      "one_in_a_krillion": [
+        "El Rancho Grande|El Rancho"
+      ],
+      "fun_fact": "El Rancho Grande used to be a popular student hangout until it closed in 2023; it was known for its large margaritas and festive atmosphere."
+    }
+  },
+  {
+    "id": "ud-03-daydrink-themes",
+    "question": "Name a theme for a University of Dayton daydrink",
+    "source": "https://www.udayton.edu/life/things-to-do/index.php; student daydrink event listings (accessed 2026-12-21)",
+    "answers": {
+      "common": [
+        "Beach|Beach theme|Beach day",
+        "Jersey|Jersey theme|Jerseys|Sports jersey",
+        "Halloween|Halloween costumes|Costumes|Halloween costume",
+        "Green|St. Patty's|St. Paddy's|St. Patrick's|St. Patrick's Day|St Pattys|St Paddys|Saint Patrick's Day"
+      ],
+      "medium": [
+        "White Lies|White Lie|White Lies theme",
+        "Rhyme Without Reason|Rhyme with Partners|Rhyme Without a Reason|Rhyme No Reason"
+      ],
+      "rare": [
+        "American Revolution|Founding Fathers|George Washington|Founding Fathers theme|Revolutionary War",
+        "Random group costume|Group costume|Group costumes|Random group costumes"
+      ],
+      "one_in_a_krillion": [
+        "Emo|Goth|Black and white|Black & white|Black and white theme|Emo/Goth|Goth/Emo"
+      ],
+      "fun_fact": "Everyone has got to do it at least once, right?"
+    }
+  },
+  {
+    "id": "ud-04-student-neighborhood-streets",
+    "question": "Name a street in the University of Dayton student neighborhood",
+    "source": "https://udayton.edu/life/housing/student-neighborhood/index.php; UD campus/student neighborhood map (accessed 2026-12-21)",
+    "answers": {
+      "common": [
+        "Lowe's|Lowes|Lowe's Street|Lowes Street|Lowe Street|Lowes St",
+        "Kiefaber|Kiefaber Street|Kiefaber St",
+        "Stonemill|Stonemill Road|Stonemill Rd|Stonemill Street",
+        "Brown|Brown Street|Brown St"
+      ],
+      "medium": [
+        "Trinity|Trinity Street|Trinity St",
+        "Frericks|Frericks Street|Frericks St",
+        "Lawnview|Lawnview Street|Lawnview St",
+        "Evanston|Evanston Street|Evanston St",
+        "Irving|Irving Street|Irving St"
+      ],
+      "rare": [
+        "Fairgrounds|Fairgrounds Street|Fairgrounds St",
+        "College Park|College Park Street|College Park St",
+        "Frank|Frank Street|Frank St",
+        "Alberta|Alberta Street|Alberta St",
+        "K Street|K St",
+        "L Street|L St",
+        "Woodland|Woodland Street|Woodland St",
+        "Obell Court|Obell Ct|Obell Street|Obell St|O'Bell Court|O'Bell Street",
+        "Rogge Street|Rogge St|Rogge"
+      ],
+      "one_in_a_krillion": [
+        "Chambers Street|Chambers St|Chambers"
+      ],
+      "fun_fact": "Ever been to a Chambers rager?"
+    }
+  },
+  {
+    "id": "ud-05-dayton-mbb-players-since-2000",
+    "question": "Name a University of Dayton men's basketball player since 2000",
+    "source": "https://www.sports-reference.com/cbb/schools/dayton/men/ (season rosters 2000-01 through 2024-25); https://daytonflyers.com/sports/mens-basketball/roster (accessed 2026-12-21)",
+    "answers": {
+      "common": [
+        "Obi Toppin|Obi|Toppin",
+        "DaRon Holmes II|DaRon Holmes|Daron Holmes|Holmes II",
+        "Jalen Crutcher|Crutcher",
+        "Chris Wright|Chris Wright (Dayton)",
+        "Brian Roberts|Brian Roberts (Dayton)"
+      ],
+      "medium": [
+        "Keith Waleskowski|Waleskowski",
+        "Ramod Marshall|Marshall",
+        "Sean Finn|Finn",
+        "Monty Scott|Monty Scott",
+        "Jimmy Binnie|Binnie",
+        "Chris Johnson|Chris Johnson (Dayton)",
+        "Kevin Dillard|Dillard",
+        "Dyshawn Pierre|Dyshawn Pierre|Pierre",
+        "Scoochie Smith|Scooch Smith",
+        "Charles Cooke|Cooke",
+        "Kendall Pollard|Pollard",
+        "Jordan Sibert|Sibert",
+        "Kyle Davis|Kyle Davis (Dayton)",
+        "Ryan Mikesell|Mikesell",
+        "Trey Landers|Landers",
+        "Malachi Smith|Malachi Smith (Dayton)",
+        "Toumani Camara|Camara",
+        "Koby Brea|Brea",
+        "Nate Santos|Santos",
+        "Enoch Cheeks|Cheeks",
+        "Javon Bennett|Bennett",
+        "Zed Key|Key"
+      ],
+      "rare": [
+        "Tony Stanley|Tony Stanley",
+        "Yuanta Holland|Yuanta Holland",
+        "Nate Green|Nate Green",
+        "Brooks Hall|Brooks Hall",
+        "David Morris|David Morris",
+        "Sam Smith|Sam Smith (Dayton)",
+        "Gamal Gilchrist|Gamal Gilchrist",
+        "Stan King|Stan King",
+        "Greg Kohls|Greg Kohls",
+        "Logan Nourse|Logan Nourse",
+        "Ralph Hill|Ralph Hill",
+        "Brandon Spearman|Brandon Spearman",
+        "Mitch Asmus|Mitch Asmus",
+        "Devin Searcy|Devin Searcy",
+        "Luke Frazier|Luke Frazier",
+        "Christian Wilson|Christian Wilson (Dayton)",
+        "Jhery Matos|Jhery Matos",
+        "Dwayne Cohill|Dwayne Cohill",
+        "Elijah Weaver|Elijah Weaver",
+        "R.J. Blakney|RJ Blakney|R J Blakney",
+        "Zimi Nwokeji|Zimi Nwokeji",
+        "Mustapha Amzil|Mustapha Amzil",
+        "Richard Amaefule|Richard Amaefule",
+        "Brady Uhl|Brady Uhl",
+        "Isaac Jack|Isaac Jack",
+        "Marvel Allen|Marvel Allen",
+        "Will Maxwell|Will Maxwell",
+        "Evan Dickey|Evan Dickey",
+        "Cole Hatkevich|Cole Hatkevich",
+        "Peter Zestermann|Peter Zestermann",
+        "Brian Vonderhaar|Brian Vonderhaar",
+        "Josh Benson|Josh Benson",
+        "Luke Fabrizius|Luke Fabrizius",
+        "Paul Williams|Paul Williams (Dayton)",
+        "Josh Parker|Josh Parker",
+        "Warren Williams|Warren Williams",
+        "Desmond Adedeji|Desmond Adedeji",
+        "James Cripe|James Cripe",
+        "Marques Bennett|Marques Bennett",
+        "Jeff Penno|Jeff Penno",
+        "William Brady|William Brady",
+        "Nick Stafford|Nick Stafford",
+        "Monroe Douglass|Monroe Douglass",
+        "Charles Little|Charles Little",
+        "Norman Plummer|Norman Plummer",
+        "Chris Alvarez|Chris Alvarez",
+        "Logan White|Logan White",
+        "Atticus Schuler|Atticus Schuler"
+      ],
+      "one_in_a_krillion": [
+        "Ty Locklear|Ty Locklear (Dayton walk-on)"
+      ],
+      "fun_fact": "Ty Locklear was a Dayton walk-on who saw action in only a handful of games and scored 0 career points."
+    }
+  },
+  {
+    "id": "ud-06-dayton-wbb-players-since-2000",
+    "question": "Name a University of Dayton women's basketball player since 2000",
+    "source": "https://www.sports-reference.com/cbb/schools/dayton/women/ (season rosters 2000-01 through 2025-26); https://daytonflyers.com/sports/womens-basketball/roster (accessed 2026-12-21)",
+    "answers": {
+      "common": [
+        "Justine Raterman|Raterman",
+        "Andrea Hoover|Hoover",
+        "Ally Malott|Malott",
+        "Jenna Burdette|Burdette",
+        "Sam MacKay|Samantha MacKay|MacKay",
+        "Kristin Daugherty|Daugherty|Kristin Daugherty Ronai"
+      ],
+      "medium": [
+        "Cassie Sant|Sant",
+        "Patrice Lalor|Lalor",
+        "Casey Nance|Nance",
+        "Olivia Applewhite|Applewhite",
+        "De'Sarae Chambers|Chambers",
+        "Kayla Moses|Moses",
+        "Kelley Austria|Austria",
+        "Amber Deane|Deane",
+        "JaVonna Layfield|Layfield",
+        "Saicha Grant-Allen|Grant-Allen",
+        "Andrijana Cvitkovic|Cvitkovic",
+        "Lauren Cannatelli|Cannatelli",
+        "Jayla Scaife|Scaife",
+        "Jenna Giacone|Giacone",
+        "Erin Whalen|Whalen",
+        "Ivy Wolf|Wolf",
+        "Nayo Lear|Lear",
+        "Nicole Stephens|Stephens",
+        "Arianna Smith|Smith (WBB)",
+        "Olivia Leung|Leung",
+        "Molly O'Riordan|O'Riordan",
+        "Eve Fiala|Fiala",
+        "Shantavia Dawkins|Dawkins",
+        "Fatima Ibrahim|Ibrahim",
+        "Ajok Madol|Madol",
+        "Rikki Harris|Harris"
+      ],
+      "rare": [
+        "Jennifer Strong|Strong",
+        "Cara Wright|Wright (WBB)",
+        "Kiki Lund|Lund",
+        "Brittany Holterman|Holterman",
+        "Nikki Oakland|Oakland",
+        "Terri Ramsey|Ramsey",
+        "Karah Cloxton|Cloxton",
+        "Angela Cape|Cape",
+        "Amber Peterink|Peterink",
+        "Lyndsey DeWitt|DeWitt",
+        "Marie Rosche|Rosche",
+        "Elle Queen|Queen",
+        "Staci Willis|Willis",
+        "Tonya Conley|Conley",
+        "Brittany Wilson|Wilson (WBB)",
+        "Christine Szabo|Szabo",
+        "Denika Lightbourne|Lightbourne",
+        "Jordyn Poole|Poole",
+        "Shannon Wheeler|Wheeler",
+        "Maliyah Johnson|Johnson (WBB)",
+        "Eleanor Monyek|Monyek"
+      ],
+      "one_in_a_krillion": [
+        "Ebony Gainey|Ebony Gainey (Dayton WBB walk-on)"
+      ],
+      "fun_fact": "Ebony Gainey's Dayton career consisted of a single appearance—about two minutes and one point—one of the most statistically invisible careers in program history."
+    }
+  },
+  {
+    "id": "ud-07-dayton-mbb-coaches",
+    "question": "Name a University of Dayton men's basketball head coach",
+    "source": "https://en.wikipedia.org/wiki/List_of_Dayton_Flyers_men%27s_basketball_head_coaches (all 20 head coaches); https://www.sports-reference.com/cbb/schools/dayton/men/coaches.html (accessed 2026-12-21)",
+    "answers": {
+      "common": [
+        "Anthony Grant|Grant",
+        "Archie Miller|Miller",
+        "Brian Gregory|Gregory",
+        "Oliver Purnell|Purnell"
+      ],
+      "medium": [
+        "Don Donoher|Donoher",
+        "Tom Blackburn|Blackburn",
+        "Jim O'Brien|Jim OBrien|O'Brien"
+      ],
+      "rare": [
+        "James Carter|Carter",
+        "Joe Holsinger|Holsinger",
+        "Bill Belanich|Belanich",
+        "Louis Tschudi|Tschudi",
+        "George Fitzgerald|Fitzgerald",
+        "Harry Baujan|Baujan",
+        "Van F. Hill|Van Hill|Hill",
+        "William Sherry|Sherry",
+        "Dutch Thiele|Thiele",
+        "Al Mahrt|Alphonse Mahrt|Mahrt",
+        "Alfred McCray|McCray",
+        "Harry Solimano|Solimano",
+        "William O'Malley|O'Malley"
+      ],
+      "one_in_a_krillion": [
+        "No coach (1903–1909)|No coach|1903-1909 no coach"
+      ],
+      "fun_fact": "Dayton fielded teams from 1903 to 1909 before hiring its first official head coach, so the 'no coach' era is literally in the record books."
+    }
+  },
+  {
+    "id": "ud-08-presidents",
+    "question": "Name a president of the University of Dayton",
+    "source": "https://libguides.udayton.edu/udhistory/presidents (University of Dayton History: Presidents); https://www.daytondailynews.com/news/after-years-curran-will-leave-behind-very-different/FZweOWxqzKEufuHXeqw8wN/ (complete numbered list of presidents); https://udayton.edu/president/about (Eric F. Spina, current president, accessed 2026-12-21)",
+    "answers": {
+      "common": [
+        "Eric F. Spina|Eric Spina|Spina",
+        "Daniel J. Curran|Daniel Curran|Dan Curran|Curran",
+        "Raymond Fitz|Bro. Raymond Fitz|Brother Raymond Fitz|Fitz",
+        "Raymond A. Roesch|Raymond Roesch|Rev. Raymond Roesch|Roesch"
+      ],
+      "medium": [
+        "George J. Renneker|Rev. George Renneker|Renneker",
+        "Andrew L. Seebold|Rev. Andrew Seebold|Seebold",
+        "Bernard P. O'Reilly|Rev. Bernard O'Reilly|O'Reilly",
+        "John A. Elbert|Rev. John Elbert|Elbert",
+        "Walter C. Tredtin|Rev. Walter Tredtin|Tredtin"
+      ],
+      "rare": [
+        "Leo Meyer|Rev. Leo Meyer|Father Leo Meyer|Meyer",
+        "John Stintzi|Bro. John Stintzi|Brother John Stintzi|Stintzi",
+        "Maximin Zehler|Bro. Maximin Zehler|Brother Maximin Zehler|Zehler",
+        "Francis Feith|Rev. Francis Feith|Feith",
+        "George Meyer|Rev. George Meyer|George Meyer (president)",
+        "Joseph Weckesser|Rev. Joseph Weckesser|Weckesser",
+        "Charles Eichner|Rev. Charles Eichner|Eichner",
+        "Louis Tragesser|Rev. Louis Tragesser|Tragesser",
+        "Joseph Tetzlaff|Rev. Joseph Tetzlaff|Tetzlaff"
+      ],
+      "one_in_a_krillion": [
+        "John Harks|Rev. John Harks|Harks"
+      ],
+      "fun_fact": "Rev. John Harks served only two years (1887–1889), one of the shortest presidencies in UD history."
+    }
+  },
+  {
+    "id": "ud-09-student-launchpad-links",
+    "question": "Name a link under Student Launchpad in Dayton Porches",
+    "source": "https://porches.udayton.edu (Student Launchpad links, accessed 2026-12-21)",
+    "answers": {
+      "common": [
+        "Academic Calendar|Academic calendar|Calendar",
+        "Canvas|Canvas LMS",
+        "UD Mail|UDMail|UD email|University of Dayton Mail|Dayton email"
+      ],
+      "medium": [
+        "DegreeWorks|Degree Works|Degreeworks",
+        "Flyer Student Services|FSS",
+        "Payment Center|Payment center|UD Payment Center|Flyer Payment Center",
+        "Registration Flight Plan|Flight Plan"
+      ],
+      "rare": [
+        "Student Success Network|SSN"
+      ],
+      "one_in_a_krillion": [
+        "Banner Self-Service|Banner|Banner Self Service|BannerWeb|Banner Web"
+      ],
+      "fun_fact": "Whatchu know about Banner Self-Service?"
+    }
+  },
+  {
+    "id": "ud-academic-units",
+    "question": "Name UD's college or one of its schools",
+    "source": "https://udayton.edu (academics menu)",
+    "answers": {
+      "common": [
+        "School of Engineering|Engineering",
+        "School of Business Administration|Business|Business School|SBA"
+      ],
+      "medium": [
+        "College of Arts and Sciences|Arts and Sciences|CAS"
+      ],
+      "rare": [
+        "School of Education and Health Sciences|Education|Education and Health Sciences|SEHS"
+      ],
+      "one_in_a_krillion": [
+        "School of Law|Law|Law School"
+      ],
+      "fun_fact": "UD's School of Law first opened in 1922 as a night school, closed in 1935 during the Great Depression, and didn't reopen until 1974."
+    }
+  }
+]

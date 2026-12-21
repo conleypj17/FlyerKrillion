@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import Prompt from '../models/Prompt.js';
 import Run from '../models/Run.js';
+import DailySet from '../models/DailySet.js';
 import { normalize, altitude, today } from '../scoring.js';
 import { broadcastLeaderboard } from '../realtime/index.js';
 
@@ -9,12 +10,21 @@ const LIMIT_MS = 30_000;
 const GRACE_MS = 2_000; // allows for network delay
 const router = Router();
 
-// Same set for everyone
+// Same set for everyone: least recently used questions first
 async function todaysPrompts(day) {
-  const all = await Prompt.find().sort('_id').lean();
-  const count = Math.min(PER_DAY, all.length);
-  const start = (Date.parse(day) / 86400000) * count;
-  return Array.from({ length: count }, (_, i) => all[(start + i) % all.length]);
+  let set = await DailySet.findOne({ day }).lean();
+  if (!set) {
+    const all = await Prompt.find({ active: true }, 'lastUsed').lean();
+    const picked = all.sort(() => Math.random() - 0.5)
+      .sort((a, b) => (a.lastUsed ?? '').localeCompare(b.lastUsed ?? ''))
+      .slice(0, PER_DAY);
+    await DailySet.updateOne(
+      { day }, { $setOnInsert: { prompts: picked.map(p => p._id) } }, { upsert: true });
+    set = await DailySet.findOne({ day }).lean();
+    await Prompt.updateMany({ _id: { $in: set.prompts } }, { lastUsed: day });
+  }
+  const found = await Prompt.find({ _id: { $in: set.prompts } }).lean();
+  return set.prompts.map(id => found.find(p => String(p._id) === String(id))).filter(Boolean);
 }
 
 // Saves a score once, and only for the question on the clock
@@ -57,7 +67,7 @@ router.post('/next', async (req, res) => {
   run = await Run.findOne(key).lean();
   res.json({
     guesses: run.guesses,
-    prompt: { _id: id, text: prompt.text },
+    prompt: { _id: id, text: prompt.text, funFact: prompt.funFact },
     msLeft: Math.max(0, LIMIT_MS - (Date.now() - run.current.startedAt))
   });
 });
