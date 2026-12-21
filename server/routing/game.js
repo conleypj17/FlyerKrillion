@@ -4,7 +4,9 @@ import Run from '../models/Run.js';
 import { normalize, altitude, today } from '../scoring.js';
 import { broadcastLeaderboard } from '../realtime/index.js';
 
-const PER_DAY = 5;
+const PER_DAY = 7;
+const LIMIT_MS = 30_000;
+const GRACE_MS = 2_000; // allows for network delay
 const router = Router();
 
 // Same set for everyone
@@ -15,38 +17,76 @@ async function todaysPrompts(day) {
   return Array.from({ length: count }, (_, i) => all[(start + i) % all.length]);
 }
 
+// Saves a score once, and only for the question on the clock
+const record = (key, promptId, score) => Run.updateOne(
+  { ...key, 'current.prompt': promptId, 'guesses.prompt': { $ne: promptId } },
+  { $push: { guesses: { prompt: promptId, altitude: score } }, $inc: { total: score } }
+);
+
 router.get('/today', async (req, res) => {
   const day = today();
-  const prompts = (await todaysPrompts(day)).map(({ _id, text }) => ({ _id, text }));
+  const count = (await todaysPrompts(day)).length;
   const run = await Run.findOne({ user: req.userId, day }).lean();
-  res.json({ prompts, guesses: run?.guesses ?? [] });
+  res.json({ count, guesses: run?.guesses ?? [] });
+});
+
+// Starts (or resumes) the clock. Question text is only sent from here.
+router.post('/next', async (req, res) => {
+  const day = today();
+  const key = { user: req.userId, day };
+  const prompts = await todaysPrompts(day);
+  await Run.updateOne(key, { $setOnInsert: key }, { upsert: true });
+  let run = await Run.findOne(key).lean();
+
+  // A question abandoned until time ran out scores 0
+  const { prompt: openId, startedAt } = run.current ?? {};
+  if (openId && Date.now() - startedAt >= LIMIT_MS) {
+    await record(key, openId, 0);
+    run = await Run.findOne(key).lean();
+  }
+
+  const done = new Set(run.guesses.map(g => g.prompt));
+  const prompt = prompts.find(p => !done.has(String(p._id)));
+  if (!prompt) return res.json({ guesses: run.guesses });
+
+  const id = String(prompt._id);
+  await Run.updateOne(
+    { ...key, 'current.prompt': { $ne: id } },
+    { $set: { current: { prompt: id, startedAt: new Date() } } }
+  );
+  run = await Run.findOne(key).lean();
+  res.json({
+    guesses: run.guesses,
+    prompt: { _id: id, text: prompt.text },
+    msLeft: Math.max(0, LIMIT_MS - (Date.now() - run.current.startedAt))
+  });
 });
 
 router.post('/guess', async (req, res) => {
   const { promptId, answer } = req.body ?? {};
   if (typeof answer !== 'string') return res.status(400).json({ error: 'Answer required' });
   const day = today();
+  const key = { user: req.userId, day };
   const prompt = (await todaysPrompts(day)).find(p => String(p._id) === promptId);
-  if (!prompt) return res.status(404).json({ error: 'Not one of today’s questions' });
+  const run = await Run.findOne(key).lean();
+  if (!prompt || run?.current?.prompt !== promptId) {
+    return res.status(409).json({ error: 'That question isn’t open. Refresh the page.' });
+  }
 
+  const timedOut = Date.now() - run.current.startedAt > LIMIT_MS + GRACE_MS;
   const guess = normalize(answer);
-  const match = prompt.answers.find(a => [a.text, ...a.aliases].some(t => normalize(t) === guess));
+  const match = timedOut ? undefined
+    : prompt.answers.find(a => [a.text, ...a.aliases].some(t => normalize(t) === guess));
   const score = match ? altitude(match.picks, prompt.answers) : 0;
 
-  const key = { user: req.userId, day };
-  await Run.updateOne(key, { $setOnInsert: key }, { upsert: true });
-  // Matches only if this question is still unanswered, so no retries
-  const saved = await Run.updateOne(
-    { ...key, 'guesses.prompt': { $ne: promptId } },
-    { $push: { guesses: { prompt: promptId, altitude: score } }, $inc: { total: score } }
-  );
+  const saved = await record(key, promptId, score);
   if (!saved.modifiedCount) return res.status(409).json({ error: 'Already answered' });
 
   if (match) {
     await Prompt.updateOne({ _id: promptId, 'answers._id': match._id }, { $inc: { 'answers.$.picks': 1 } });
   }
   await broadcastLeaderboard();
-  res.json({ correct: !!match, answer: match?.text, altitude: score });
+  res.json({ correct: !!match, timedOut, answer: match?.text, altitude: score });
 });
 
 export default router;
