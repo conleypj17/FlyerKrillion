@@ -6,6 +6,14 @@ A University of Dayton rare-answer trivia game (MongoDB, Express, React, Node).
     docker compose up --build
 Open http://localhost:8080
 
+## Deploy
+Live: https://daytonflyerskrilly-fvcpcddzfkdmdtf9.westcentralus-01.azurewebsites.net
+
+- **Image:** `conleypj17/patricks_repo:latest` (public Docker Hub repo)
+  ```bash
+  docker build -t conleypj17/patricks_repo:latest .
+  docker push conleypj17/patricks_repo:latest
+
 ## Layout
     client/src/   App.jsx, api.js, components/
     server/       server.js, app.js, routing/, middleware/, models/, realtime/
