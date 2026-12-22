@@ -1,12 +1,14 @@
 import { useState } from 'react';
 import { getToken, logout } from './api.js';
+import { NAME, TAGLINE, hideIfMissing } from './brand.js';
+import Scene from './components/Scene.jsx';
 import AuthForm from './components/AuthForm.jsx';
 import Game from './components/Game.jsx';
-import Leaderboard from './components/Leaderboard.jsx';
 
-// Plain placeholder UI until the real design
 export default function App() {
   const [token, setToken] = useState(getToken);
+  const [sky, setSky] = useState({ level: 1, pulse: 0 });
+  const fly = level => setSky(s => ({ level, pulse: s.pulse + 1 }));
 
   function onAuth(t) {
     localStorage.setItem('token', t);
@@ -14,15 +16,19 @@ export default function App() {
   }
 
   return (
-    <main>
-      <h1>Rare Flyer</h1>
-      {!token ? <AuthForm onAuth={onAuth} /> : (
-        <>
-          <button onClick={logout}>Log out</button>
-          <Game />
-          <Leaderboard token={token} />
-        </>
-      )}
-    </main>
+    <>
+      <Scene {...sky} />
+      <div className="app">
+        <header className="masthead">
+          <img className="logo" src="/dayton-logo.png" alt="" onError={hideIfMissing} />
+          <div>
+            <h1>{NAME}</h1>
+            <p>{TAGLINE}</p>
+          </div>
+          {token && <button className="btn small alt" onClick={logout}>Log out</button>}
+        </header>
+        {token ? <Game token={token} onFly={fly} /> : <AuthForm onAuth={onAuth} />}
+      </div>
+    </>
   );
 }

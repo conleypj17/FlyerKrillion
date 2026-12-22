@@ -9,3 +9,5 @@ export function altitude(picks, answers) {
 // Changes at midnight in Dayton
 export const today = () =>
   new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
+
+export const MOONSHOT = 950; // altitude that counts as the rarest answer

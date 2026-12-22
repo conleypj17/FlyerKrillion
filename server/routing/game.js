@@ -2,7 +2,7 @@ import { Router } from 'express';
 import Prompt from '../models/Prompt.js';
 import Run from '../models/Run.js';
 import DailySet from '../models/DailySet.js';
-import { normalize, altitude, today } from '../scoring.js';
+import { normalize, altitude, today, MOONSHOT } from '../scoring.js';
 import { broadcastLeaderboard } from '../realtime/index.js';
 
 const PER_DAY = 7;
@@ -28,9 +28,9 @@ async function todaysPrompts(day) {
 }
 
 // Saves a score once, and only for the question on the clock
-const record = (key, promptId, score) => Run.updateOne(
+const record = (key, promptId, score, answer) => Run.updateOne(
   { ...key, 'current.prompt': promptId, 'guesses.prompt': { $ne: promptId } },
-  { $push: { guesses: { prompt: promptId, altitude: score } }, $inc: { total: score } }
+  { $push: { guesses: { prompt: promptId, altitude: score, answer } }, $inc: { total: score } }
 );
 
 router.get('/today', async (req, res) => {
@@ -67,7 +67,7 @@ router.post('/next', async (req, res) => {
   run = await Run.findOne(key).lean();
   res.json({
     guesses: run.guesses,
-    prompt: { _id: id, text: prompt.text, funFact: prompt.funFact },
+    prompt: { _id: id, text: prompt.text },
     msLeft: Math.max(0, LIMIT_MS - (Date.now() - run.current.startedAt))
   });
 });
@@ -89,14 +89,42 @@ router.post('/guess', async (req, res) => {
     : prompt.answers.find(a => [a.text, ...a.aliases].some(t => normalize(t) === guess));
   const score = match ? altitude(match.picks, prompt.answers) : 0;
 
-  const saved = await record(key, promptId, score);
+  const saved = await record(key, promptId, score, match?.text);
   if (!saved.modifiedCount) return res.status(409).json({ error: 'Already answered' });
 
   if (match) {
     await Prompt.updateOne({ _id: promptId, 'answers._id': match._id }, { $inc: { 'answers.$.picks': 1 } });
   }
   await broadcastLeaderboard();
-  res.json({ correct: !!match, timedOut, answer: match?.text, altitude: score });
+  res.json({
+    correct: !!match, timedOut, answer: match?.text, altitude: score,
+    funFact: score >= MOONSHOT ? prompt.funFact : undefined // only for the rarest answers
+  });
+});
+
+// Every answer and its value, once the round is finished
+router.get('/recap', async (req, res) => {
+  const day = today();
+  const prompts = await todaysPrompts(day);
+  const run = await Run.findOne({ user: req.userId, day }).lean();
+  if (!run || run.guesses.length < prompts.length) {
+    return res.status(403).json({ error: 'Finish today’s flight first' });
+  }
+  res.json({
+    total: run.total,
+    questions: prompts.map(p => {
+      const g = run.guesses.find(x => x.prompt === String(p._id));
+      return {
+        text: p.text,
+        funFact: p.funFact,
+        yourAnswer: g?.answer ?? null,
+        yourAltitude: g?.altitude ?? 0,
+        answers: p.answers
+          .map(a => ({ text: a.text, altitude: altitude(a.picks, p.answers) }))
+          .sort((a, b) => b.altitude - a.altitude)
+      };
+    })
+  });
 });
 
 export default router;

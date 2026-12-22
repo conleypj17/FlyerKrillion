@@ -4,6 +4,7 @@ import app from './app.js';
 import { startRealtime } from './realtime/index.js';
 import { seed } from './seed.js';
 
+
 await mongoose.connect(process.env.MONGO_URI);
 await seed();
 const server = http.createServer(app);

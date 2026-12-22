@@ -4,7 +4,7 @@ import mongoose from 'mongoose';
 const schema = new mongoose.Schema({
   user: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
   day: { type: String, required: true },
-  guesses: [{ _id: false, prompt: String, altitude: Number }],
+  guesses: [{ _id: false, prompt: String, altitude: Number, answer: String }],
   total: { type: Number, default: 0 },
   current: { prompt: String, startedAt: Date } // the question on the clock
 });
