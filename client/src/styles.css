@@ -8,13 +8,6 @@ a { color:var(--red); }
 
 /* Sky scene */
 .scene { position:fixed; inset:0; overflow:hidden; z-index:0; transition:background 1.8s; }
-.scene[data-level="0"] { background:linear-gradient(#97a4b6,#e6dccb); }
-.scene[data-level="1"] { background:linear-gradient(#a9d6f2,#f7ecd0); }
-.scene[data-level="2"] { background:linear-gradient(#8fc4ea,#d8ecf8); }
-.scene[data-level="3"] { background:linear-gradient(#4f8fd1,#9cc6ea); }
-.scene[data-level="4"] { background:linear-gradient(#25508f,#5f8ccc); }
-.scene[data-level="5"] { background:linear-gradient(#0f2a5c,#274f8f); }
-.scene[data-level="6"] { background:linear-gradient(#04091c,#0b1a45); }
 .stars { position:absolute; inset:0; opacity:0; transition:opacity 1.8s;
   background-image:radial-gradient(#fff 1px,transparent 2px),radial-gradient(#fff 1px,transparent 2px);
   background-size:90px 90px,140px 140px; background-position:0 0,45px 60px; }
@@ -25,9 +18,9 @@ a { color:var(--red); }
 .cloud::before { content:""; position:absolute; left:28px; top:-26px; width:70px; height:70px; border-radius:50%; background:#fff; }
 @keyframes drift { to { transform:translateX(calc(100vw + 440px)); } }
 .flyby { position:absolute; top:9%; left:-120px; animation:drift 32s linear infinite; }
-.plane { position:absolute; left:7%; bottom:14%; transition:transform 1.8s cubic-bezier(.2,.9,.3,1); transform:translateY(calc(var(--n) * -8vh)); }
+.plane { position:absolute; left:7%; bottom:14%; transition:transform .9s linear; transform:translateY(calc(var(--n) * -8vh)); }
 .scene[data-level="0"] .plane { transform:translateY(7vh) rotate(8deg); }
-.town { position:absolute; inset:auto 0 0; height:40vh; transition:transform 2s ease-in; }
+.town { position:absolute; inset:auto 0 0; height:40vh; transition:transform 1.2s ease-in; }
 .scene:not([data-level="0"]):not([data-level="1"]) .town { transform:translateY(100vh); }
 .ground { position:absolute; inset:auto 0 0; height:7vh; background:var(--navy) repeating-linear-gradient(90deg,#fff 0 40px,transparent 40px 80px) center/100% 4px no-repeat; }
 .chapel { position:absolute; right:8%; bottom:calc(7vh - 4px); }
@@ -85,3 +78,19 @@ label { display:block; font-weight:700; }
 .row ul,.board { list-style:none; padding:0; margin:10px 0; } .row li,.board li { display:flex; justify-content:space-between; padding:3px 8px; }
 .row li.mine { background:var(--chapel); color:#fff; font-weight:700; }
 .board { counter-reset:rank; } .board li::before { counter-increment:rank; content:counter(rank) "."; width:36px; font-weight:700; } .board li span { flex:1; }
+
+/* Climb through the atmosphere */
+.sky { position:absolute; inset:0; transition:opacity .9s; }
+.sky[data-l="0"] { background:linear-gradient(#97a4b6,#e6dccb); } .sky[data-l="1"] { background:linear-gradient(#a9d6f2,#f7ecd0); }
+.sky[data-l="2"] { background:linear-gradient(#8fc4ea,#d8ecf8); } .sky[data-l="3"] { background:linear-gradient(#4f8fd1,#9cc6ea); }
+.sky[data-l="4"] { background:linear-gradient(#25508f,#5f8ccc); } .sky[data-l="5"] { background:linear-gradient(#0f2a5c,#274f8f); }
+.sky[data-l="6"] { background:linear-gradient(#04091c,#0b1a45); }
+.streaks { position:absolute; inset:0; opacity:0; transition:opacity .4s; background:repeating-linear-gradient(0deg,rgba(255,255,255,.4) 0 2px,transparent 2px 70px); }
+.scene.rising .streaks { opacity:1; animation:fall .3s linear infinite; } @keyframes fall { to { background-position:0 70px; } }
+.levelLabel { position:fixed; left:50%; top:58%; z-index:5; transform:translateX(-50%); background:var(--paper); color:var(--navy);
+  border:3px solid var(--navy); border-radius:12px; box-shadow:6px 6px 0 var(--navy); padding:10px 30px; font:36px var(--display); white-space:nowrap; animation:label .9s both; }
+@keyframes label { 0% { opacity:0; transform:translate(-50%,24px) scale(.6); } 20% { opacity:1; transform:translate(-50%,0) scale(1); } 80% { opacity:1; } 100% { opacity:0; transform:translate(-50%,-24px); } }
+.num { display:inline-block; width:1.8em; height:1.8em; margin-right:10px; border-radius:50%; background:var(--navy); color:#fff; text-align:center; font:16px/1.8em var(--display); vertical-align:middle; }
+.climb { text-align:center; } .climb h2 { color:var(--navy); }
+.tier h3 { font:15px var(--display); color:var(--red); text-transform:uppercase; letter-spacing:.06em; margin:12px 0 2px; }
+.tier ul { margin:0 0 0 24px; }

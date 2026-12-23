@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { getToday, nextQuestion, sendGuess } from '../api.js';
 import { FEEDBACK_EMAIL } from '../brand.js';
-import { LEVELS, levelOf } from '../levels.js';
+import { LEVELS, climbMs, levelOf } from '../levels.js';
 import Recap from './Recap.jsx';
 
 const SECONDS = 30;
@@ -15,16 +15,18 @@ const Hud = ({ n, count, total }) => (
 
 export default function Game({ token, onFly }) {
   const [data, setData] = useState(null);
-  const [phase, setPhase] = useState('home'); // home, takeoff, question, result, done
+  const [phase, setPhase] = useState('home'); // home, takeoff, question, climbing, result, done
   const [question, setQuestion] = useState(null);
   const [secondsLeft, setSecondsLeft] = useState(SECONDS);
   const [answer, setAnswer] = useState('');
+  const [notFound, setNotFound] = useState(false);
   const [result, setResult] = useState(null);
   const [error, setError] = useState('');
   const sending = useRef(false);
+  const inputRef = useRef(null);
 
   function finish(guesses) {
-    onFly(levelOf(Math.max(0, ...guesses.map(g => g.altitude)))); // sky shows your best answer
+    onFly(levelOf(Math.max(0, ...guesses.map(g => g.altitude))), true); // sky shows your best answer
     setPhase('done');
   }
 
@@ -57,6 +59,7 @@ export default function Game({ token, onFly }) {
       setQuestion({ ...d.prompt, msLeft: d.msLeft });
       setSecondsLeft(Math.ceil(d.msLeft / 1000));
       setAnswer('');
+      setNotFound(false);
       setResult(null);
       setError('');
       sending.current = false;
@@ -81,10 +84,23 @@ export default function Game({ token, onFly }) {
     sending.current = true;
     try {
       const r = await sendGuess(question._id, answer);
+      if (r.notFound) { // not an answer: try again while time remains
+        sending.current = false;
+        if (secondsLeft === 0) return setTimeout(submit, 400); // clock skew: ask again
+        setNotFound(true);
+        inputRef.current?.select();
+        return;
+      }
+      const level = levelOf(r.altitude);
       setResult(r);
       setData(old => ({ ...old, guesses: [...old.guesses, { prompt: question._id, altitude: r.altitude }] }));
-      onFly(levelOf(r.altitude));
-      setPhase('result');
+      onFly(level);
+      if (level >= 2) { // fly up through each level before showing the result
+        setPhase('climbing');
+        setTimeout(() => setPhase('result'), climbMs(level));
+      } else {
+        setPhase('result');
+      }
     } catch (err) {
       sending.current = false;
       setError(err.message);
@@ -105,7 +121,7 @@ export default function Game({ token, onFly }) {
           <li>{data.count} questions, {SECONDS} seconds each.</li>
           <li>Name something that fits. The rarer your answer, the higher you climb.</li>
           <li>Common answers barely clear the chapel. Rare ones break the clouds, and the rarest reach space.</li>
-          <li>One try per question. Run out the clock and you’ve been rolled.</li>
+          <li>Not on the list? You can try again until the clock runs out, or you’ve been rolled.</li>
         </ol>
         <p className="note">
           Still in development! Send feedback or bugs to{' '}
@@ -131,17 +147,27 @@ export default function Game({ token, onFly }) {
     return (
       <section className="ticket">
         <Hud n={answered + 1} count={data.count} total={total} />
-        <h2 className="q">{question.text}</h2>
+        <h2 className="q"><span className="num">{answered + 1}</span>{question.text}</h2>
         <div className={`timer ${secondsLeft <= 10 ? 'low' : ''}`}>
           <span className="clock" role="timer">{secondsLeft}</span>
           <div className="gauge"><i style={{ width: `${(secondsLeft / SECONDS) * 100}%` }} /></div>
         </div>
         <form onSubmit={submit}>
-          <input autoFocus value={answer} placeholder="Type your answer"
-            onChange={e => setAnswer(e.target.value)} disabled={secondsLeft === 0} />
+          <input ref={inputRef} autoFocus value={answer} placeholder="Type your answer"
+            onChange={e => { setAnswer(e.target.value); setNotFound(false); }} disabled={secondsLeft === 0} />
           <button className="btn">Lock it in</button>
         </form>
+        {notFound && <p role="alert" className="error">Answer not found, try again</p>}
         {error && <p role="alert" className="error">{error}</p>}
+      </section>
+    );
+  }
+
+  if (phase === 'climbing') {
+    return (
+      <section className="ticket climb">
+        <h2>{result.answer}</h2>
+        <p>Climbing…</p>
       </section>
     );
   }
@@ -160,7 +186,7 @@ export default function Game({ token, onFly }) {
       ) : (
         <>
           <h2 className="banner pop" data-level={0}>You’ve been rolled.</h2>
-          <p>{result.timedOut ? 'Time ran out.' : 'That one isn’t on the list.'} Let’s take a nap and rally!</p>
+          <p>Time ran out. Let’s take a nap and rally!</p>
         </>
       )}
       {result.funFact && <aside className="fact"><strong>Fun fact:</strong> {result.funFact}</aside>}

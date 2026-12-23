@@ -1,3 +1,5 @@
+import { LEVELS } from '../levels.js';
+
 const Plane = () => (
   <g stroke="#0B2A5B" strokeWidth="2" strokeLinejoin="round">
     <polygon points="16,22 2,8 2,24 16,28" fill="#C8102E" />
@@ -36,10 +38,12 @@ const Ball = () => (
   </svg>
 );
 
-// Background: the sky changes with the level of the last answer
-export default function Scene({ level, pulse }) {
+// Background: the sky follows the level being flown through
+export default function Scene({ level, arrived, rising, pulse }) {
   return (
-    <div className="scene" data-level={level} style={{ '--n': level }} aria-hidden="true">
+    <div className={`scene ${rising ? 'rising' : ''}`} data-level={level} style={{ '--n': level }} aria-hidden="true">
+      {LEVELS.map((l, i) => <div key={l.name} className="sky" data-l={i} style={{ opacity: i === level ? 1 : 0 }} />)}
+      <div className="streaks" />
       <div className="stars" />
       <div className="clouds">
         <i className="cloud" style={{ top: '22%', animationDelay: '-8s' }} />
@@ -53,7 +57,7 @@ export default function Scene({ level, pulse }) {
         <Chapel />
         <div className="ground" />
       </div>
-      <div className="flash" key={pulse} data-hot={level >= 4 ? 1 : 0} />
+      <div className="flash" key={`${pulse}-${arrived}`} data-hot={arrived && level >= 4 ? 1 : 0} />
     </div>
   );
 }

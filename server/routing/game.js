@@ -89,6 +89,9 @@ router.post('/guess', async (req, res) => {
     : prompt.answers.find(a => [a.text, ...a.aliases].some(t => normalize(t) === guess));
   const score = match ? altitude(match.picks, prompt.answers) : 0;
 
+  // A wrong answer doesn't use up the question until the clock runs out
+  if (!match && Date.now() - run.current.startedAt < LIMIT_MS) return res.json({ notFound: true });
+
   const saved = await record(key, promptId, score, match?.text);
   if (!saved.modifiedCount) return res.status(409).json({ error: 'Already answered' });
 
@@ -97,7 +100,7 @@ router.post('/guess', async (req, res) => {
   }
   await broadcastLeaderboard();
   res.json({
-    correct: !!match, timedOut, answer: match?.text, altitude: score,
+    correct: !!match, timedOut: !match, answer: match?.text, altitude: score,
     funFact: score >= MOONSHOT ? prompt.funFact : undefined // only for the rarest answers
   });
 });
@@ -119,9 +122,7 @@ router.get('/recap', async (req, res) => {
         funFact: p.funFact,
         yourAnswer: g?.answer ?? null,
         yourAltitude: g?.altitude ?? 0,
-        answers: p.answers
-          .map(a => ({ text: a.text, altitude: altitude(a.picks, p.answers) }))
-          .sort((a, b) => b.altitude - a.altitude)
+        answers: p.answers.map(a => ({ text: a.text, tier: a.tier }))
       };
     })
   });

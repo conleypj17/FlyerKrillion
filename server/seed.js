@@ -20,7 +20,7 @@ function parse(questions) {
           if (!name || seen.has(name)) throw new Error(`${q.id}: blank or repeated answer "${entry}"`);
           seen.add(name);
         }
-        return { text, aliases, picks: TIERS[tier] };
+        return { text, aliases, tier, picks: TIERS[tier] };
       });
     });
     if (!answers.length) throw new Error(`${q.id}: no answers`);
