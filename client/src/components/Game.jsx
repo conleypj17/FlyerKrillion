@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { getToday, nextQuestion, sendGuess } from '../api.js';
+import { getSuggestions, getToday, nextQuestion, sendGuess } from '../api.js';
 import { FEEDBACK_EMAIL } from '../brand.js';
 import { LEVELS, climbMs, levelOf } from '../levels.js';
 import Recap from './Recap.jsx';
@@ -24,6 +24,10 @@ export default function Game({ token, onFly }) {
   const [error, setError] = useState('');
   const sending = useRef(false);
   const inputRef = useRef(null);
+  const [suggestions, setSuggestions] = useState([]);
+  const [pick, setPick] = useState(0);
+  const lastAsked = useRef(0);
+  const accepted = useRef(false);
 
   function finish(guesses) {
     onFly(levelOf(Math.max(0, ...guesses.map(g => g.altitude))), true); // sky shows your best answer
@@ -51,6 +55,46 @@ export default function Game({ token, onFly }) {
     if (phase === 'question' && secondsLeft === 0) submit();
   }, [secondsLeft]);
 
+  // After a short pause in typing, ask the server for typo fixes
+  useEffect(() => {
+    const ask = ++lastAsked.current;
+    if (phase !== 'question' || answer.trim().length < 3 || accepted.current) {
+      setSuggestions([]);
+      return;
+    }
+    const id = setTimeout(async () => {
+      try {
+        const { suggestions: found } = await getSuggestions(question._id, answer);
+        if (ask === lastAsked.current) { setSuggestions(found); setPick(0); }
+      } catch {
+        setSuggestions([]);
+      }
+    }, 300);
+    return () => clearTimeout(id);
+  }, [answer, phase]);
+
+  function accept(text) {
+    accepted.current = true;
+    setAnswer(text);
+    setSuggestions([]);
+    setNotFound(false);
+    inputRef.current?.focus();
+  }
+
+  // Enter or Tab fills the box with the highlighted suggestion; a second Enter submits
+  function onKeyDown(e) {
+    if (!suggestions.length) return;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      setPick(p => (p + (e.key === 'ArrowDown' ? 1 : -1) + suggestions.length) % suggestions.length);
+    } else if (e.key === 'Enter' || e.key === 'Tab') {
+      e.preventDefault();
+      accept(suggestions[pick]);
+    } else if (e.key === 'Escape') {
+      setSuggestions([]);
+    }
+  }
+
   async function next() {
     try {
       const d = await nextQuestion();
@@ -59,6 +103,7 @@ export default function Game({ token, onFly }) {
       setQuestion({ ...d.prompt, msLeft: d.msLeft });
       setSecondsLeft(Math.ceil(d.msLeft / 1000));
       setAnswer('');
+      accepted.current = false;
       setNotFound(false);
       setResult(null);
       setError('');
@@ -154,7 +199,19 @@ export default function Game({ token, onFly }) {
         </div>
         <form onSubmit={submit}>
           <input ref={inputRef} autoFocus value={answer} placeholder="Type your answer"
-            onChange={e => { setAnswer(e.target.value); setNotFound(false); }} disabled={secondsLeft === 0} />
+            onChange={e => { accepted.current = false; setAnswer(e.target.value); setNotFound(false); }}
+            onKeyDown={onKeyDown} disabled={secondsLeft === 0} />
+          {suggestions.length > 0 && secondsLeft > 0 && (
+            <div className="suggest">
+              <p className="hint">Did you mean… (Enter or Tab to use)</p>
+              <ul role="listbox" aria-label="Did you mean">
+                {suggestions.map((s, i) => (
+                  <li key={s} role="option" aria-selected={i === pick} className={i === pick ? 'on' : ''}
+                    onMouseDown={e => { e.preventDefault(); accept(s); }}>{s}</li>
+                ))}
+              </ul>
+            </div>
+          )}
           <button className="btn">Lock it in</button>
         </form>
         {notFound && <p role="alert" className="error">Answer not found, try again</p>}
