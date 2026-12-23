@@ -26,3 +26,6 @@ Live: https://daytonflyerskrilly-fvcpcddzfkdmdtf9.westcentralus-01.azurewebsites
 
 ## Not built yet
 Admin question entry, login rate limiting, visual design.
+
+## TEST DEPLOYMENT
+this is testing the CI/CD pipeline
