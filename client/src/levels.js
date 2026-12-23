@@ -9,3 +9,6 @@ export const LEVELS = [
   { name: 'Space Moonshot', min: 950 }
 ];
 export const levelOf = alt => (alt <= 0 ? 0 : LEVELS.findLastIndex(l => alt >= l.min));
+
+export const STEP_MS = 900; // time to cross one atmosphere level
+export const climbMs = level => Math.max(0, level - 1) * STEP_MS + STEP_MS;
