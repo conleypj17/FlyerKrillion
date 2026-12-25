@@ -2,8 +2,10 @@ import { Router } from 'express';
 import Prompt from '../models/Prompt.js';
 import Run from '../models/Run.js';
 import DailySet from '../models/DailySet.js';
-import { normalize, altitude, today, MOONSHOT } from '../scoring.js';
+import { normalize, altitude, today, levelOfTier } from '../scoring.js';
 import { broadcastLeaderboard } from '../realtime/index.js';
+import { suggest } from '../suggest.js';
+import { allow } from '../middleware/rateLimit.js';
 
 const PER_DAY = 7;
 const LIMIT_MS = 30_000;
@@ -87,7 +89,10 @@ router.post('/guess', async (req, res) => {
   const guess = normalize(answer);
   const match = timedOut ? undefined
     : prompt.answers.find(a => [a.text, ...a.aliases].some(t => normalize(t) === guess));
-  const score = match ? altitude(match.picks, prompt.answers) : 0;
+  const score = match ? altitude(match.tier) : 0;
+
+  // A wrong answer doesn't use up the question until the clock runs out
+  if (!match && Date.now() - run.current.startedAt < LIMIT_MS) return res.json({ notFound: true });
 
   const saved = await record(key, promptId, score, match?.text);
   if (!saved.modifiedCount) return res.status(409).json({ error: 'Already answered' });
@@ -97,9 +102,25 @@ router.post('/guess', async (req, res) => {
   }
   await broadcastLeaderboard();
   res.json({
-    correct: !!match, timedOut, answer: match?.text, altitude: score,
-    funFact: score >= MOONSHOT ? prompt.funFact : undefined // only for the rarest answers
+    correct: !!match, timedOut: !match, answer: match?.text, altitude: score,
+    funFact: levelOfTier(match?.tier) === 4 ? prompt.funFact : undefined // only for the rarest tier
   });
+});
+
+// Typo fixes for the question on the clock. Never scores or reveals rarity.
+router.post('/suggest', async (req, res) => {
+  const { promptId, text } = req.body ?? {};
+  if (typeof text !== 'string' || text.length > 100) return res.status(400).json({ error: 'Text required' });
+  if (!allow(req.userId)) return res.status(429).json({ error: 'Slow down a little' });
+
+  const run = await Run.findOne({ user: req.userId, day: today() }).lean();
+  const open = run?.current?.prompt === promptId
+    && Date.now() - run.current.startedAt < LIMIT_MS
+    && !run.guesses.some(g => g.prompt === promptId);
+  if (!open) return res.json({ suggestions: [] });
+
+  const prompt = await Prompt.findById(promptId, 'answers').lean();
+  res.json({ suggestions: suggest(text, prompt.answers) });
 });
 
 // Every answer and its value, once the round is finished
@@ -110,8 +131,25 @@ router.get('/recap', async (req, res) => {
   if (!run || run.guesses.length < prompts.length) {
     return res.status(403).json({ error: 'Finish today’s flight first' });
   }
+
+  // How today's finished rounds compare
+  const finished = await Run.find(
+    { day, $expr: { $gte: [{ $size: '$guesses' }, prompts.length] } }, 'total').lean();
+  const totals = finished.map(r => r.total);
+  const others = totals.length - 1;
+  const below = totals.filter(t => t < run.total).length;
+  const binSize = 500;
+  const bins = Array(Math.ceil((prompts.length * 1000) / binSize)).fill(0);
+  for (const t of totals) bins[Math.min(Math.floor(t / binSize), bins.length - 1)]++;
+  const standing = {
+    players: totals.length,
+    percent: others > 0 ? Math.round((100 * below) / others) : null,
+    bins,
+    binSize
+  };
   res.json({
     total: run.total,
+    standing,
     questions: prompts.map(p => {
       const g = run.guesses.find(x => x.prompt === String(p._id));
       return {
@@ -119,9 +157,7 @@ router.get('/recap', async (req, res) => {
         funFact: p.funFact,
         yourAnswer: g?.answer ?? null,
         yourAltitude: g?.altitude ?? 0,
-        answers: p.answers
-          .map(a => ({ text: a.text, altitude: altitude(a.picks, p.answers) }))
-          .sort((a, b) => b.altitude - a.altitude)
+        answers: p.answers.map(a => ({ text: a.text, tier: a.tier, altitude: altitude(a.tier) }))
       };
     })
   });
