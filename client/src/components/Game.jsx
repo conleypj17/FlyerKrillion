@@ -232,11 +232,11 @@ export default function Game({ token, onFly }) {
   const level = levelOf(result.altitude);
   const last = answered >= data.count;
   return (
-    <section className={`ticket ${level >= 5 ? 'shake' : ''}`}>
+    <section className={`ticket ${level >= 4 ? 'shake' : ''}`}>
       <Hud n={answered} count={data.count} total={total} />
       {result.altitude > 0 ? (
         <>
-          <h2 className="banner pop" data-level={level}>{LEVELS[level].name}{level >= 4 ? '!' : ''}</h2>
+          <h2 className="banner pop" style={{ background: LEVELS[level].color, color: LEVELS[level].fg }}>{LEVELS[level].name}{level >= 3 ? '!' : ''}</h2>
           <p className="big">{result.answer}</p>
           <p className="gain">+{result.altitude} ft</p>
         </>
