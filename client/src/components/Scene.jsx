@@ -57,7 +57,7 @@ export default function Scene({ level, arrived, rising, pulse }) {
         <Chapel />
         <div className="ground" />
       </div>
-      <div className="flash" key={`${pulse}-${arrived}`} data-hot={arrived && level >= 3 ? 1 : 0} />
+      <div className="flash" key={`${pulse}-${arrived}`} data-hot={arrived && level >= 4 ? 1 : 0} />
     </div>
   );
 }

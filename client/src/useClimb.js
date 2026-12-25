@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { STEP_MS } from './levels.js';
+import { LEVELS, STEP_MS } from './levels.js';
 
 // Rises one atmosphere level at a time and names each level on the way
 export function useClimb(target, instant) {
@@ -18,7 +18,7 @@ export function useClimb(target, instant) {
     }
     const id = setTimeout(() => {
       setShown(shown + 1);
-      setLabel(shown + 1); // index of the level being entered
+      setLabel(LEVELS[shown + 1].name);
     }, label ? STEP_MS : 0);
     return () => clearTimeout(id);
   }, [target, shown, instant]);

@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { getToken, logout } from './api.js';
 import { NAME, TAGLINE, hideIfMissing } from './brand.js';
-import { LEVELS } from './levels.js';
 import { useClimb } from './useClimb.js';
 import Scene from './components/Scene.jsx';
 import AuthForm from './components/AuthForm.jsx';
@@ -21,11 +20,7 @@ export default function App() {
   return (
     <>
       <Scene level={shown} arrived={shown === sky.level} rising={!!label} pulse={sky.pulse} />
-      {label && (
-        <div key={label} className="levelLabel" style={{ background: LEVELS[label].color, color: LEVELS[label].fg }}>
-          {LEVELS[label].name}
-        </div>
-      )}
+      {label && <div key={label} className="levelLabel">{label}</div>}
       <div className="app">
         <header className="masthead">
           <img className="logo" src="/dayton-logo.png" alt="" onError={hideIfMissing} />

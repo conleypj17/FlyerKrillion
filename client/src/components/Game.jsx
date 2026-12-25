@@ -242,7 +242,7 @@ export default function Game({ token, onFly }) {
         </>
       ) : (
         <>
-          <h2 className="banner pop" style={{ background: '#C8102E', color: '#fff' }}>You’ve been rolled.</h2>
+          <h2 className="banner pop" data-level={0}>You’ve been rolled.</h2>
           <p>Time ran out. Let’s take a nap and rally!</p>
         </>
       )}

@@ -6,7 +6,7 @@ export const LEVELS = [
   { name: 'Thermosphere Launch', rarity: 'Rare', value: 700, color: '#C2410C', fg: '#fff', desc: 'Rocket-engine rare. Seriously high flying.' },
   { name: 'Space Moonshot', rarity: 'Moonshot', value: 1000, color: '#F2C200', fg: '#14213D', desc: 'One in a million. Weightless, and a little bit famous.' }
 ];
-export const levelOf = alt => (alt <= 0 ? 0 : LEVELS.findLastIndex(l => alt >= l.value));
+export const levelOf = alt => (alt <= 0 ? 0 : LEVELS.findLastIndex(l => alt >= l.min));
 
 export const STEP_MS = 900; // time to cross one atmosphere level
 export const climbMs = level => Math.max(0, level - 1) * STEP_MS + STEP_MS;
