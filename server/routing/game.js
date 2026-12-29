@@ -2,12 +2,13 @@ import { Router } from 'express';
 import Prompt from '../models/Prompt.js';
 import Run from '../models/Run.js';
 import DailySet from '../models/DailySet.js';
-import { normalize, altitude, today, levelOfTier } from '../scoring.js';
+import Miss from '../models/Miss.js';
+import { pickDaily } from '../select.js';
+import { matchKey, altitude, today, levelOfTier } from '../scoring.js';
 import { broadcastLeaderboard } from '../realtime/index.js';
 import { suggest } from '../suggest.js';
 import { allow } from '../middleware/rateLimit.js';
 
-const PER_DAY = 7;
 const LIMIT_MS = 30_000;
 const GRACE_MS = 2_000; // allows for network delay
 const router = Router();
@@ -16,10 +17,8 @@ const router = Router();
 async function todaysPrompts(day) {
   let set = await DailySet.findOne({ day }).lean();
   if (!set) {
-    const all = await Prompt.find({ active: true }, 'lastUsed').lean();
-    const picked = all.sort(() => Math.random() - 0.5)
-      .sort((a, b) => (a.lastUsed ?? '').localeCompare(b.lastUsed ?? ''))
-      .slice(0, PER_DAY);
+    const all = await Prompt.find({ active: true }, 'category lastUsed').lean();
+    const picked = pickDaily(all);
     await DailySet.updateOne(
       { day }, { $setOnInsert: { prompts: picked.map(p => p._id) } }, { upsert: true });
     set = await DailySet.findOne({ day }).lean();
@@ -86,13 +85,21 @@ router.post('/guess', async (req, res) => {
   }
 
   const timedOut = Date.now() - run.current.startedAt > LIMIT_MS + GRACE_MS;
-  const guess = normalize(answer);
+  const guess = matchKey(answer, prompt.ignore);
   const match = timedOut ? undefined
-    : prompt.answers.find(a => [a.text, ...a.aliases].some(t => normalize(t) === guess));
+    : prompt.answers.find(a => [a.text, ...a.aliases].some(t => matchKey(t, prompt.ignore) === guess));
   const score = match ? altitude(match.tier) : 0;
 
   // A wrong answer doesn't use up the question until the clock runs out
-  if (!match && Date.now() - run.current.startedAt < LIMIT_MS) return res.json({ notFound: true });
+  if (!match && Date.now() - run.current.startedAt < LIMIT_MS) {
+    const miss = answer.trim().toLowerCase().slice(0, 60);
+    if (miss) {
+      // Logging must never break a guess
+      await Miss.updateOne({ slug: prompt.slug, guess: miss }, { $inc: { count: 1 } }, { upsert: true })
+        .catch(err => console.error('Miss log failed', err.message));
+    }
+    return res.json({ notFound: true });
+  }
 
   const saved = await record(key, promptId, score, match?.text);
   if (!saved.modifiedCount) return res.status(409).json({ error: 'Already answered' });
@@ -119,8 +126,8 @@ router.post('/suggest', async (req, res) => {
     && !run.guesses.some(g => g.prompt === promptId);
   if (!open) return res.json({ suggestions: [] });
 
-  const prompt = await Prompt.findById(promptId, 'answers').lean();
-  res.json({ suggestions: suggest(text, prompt.answers) });
+  const prompt = await Prompt.findById(promptId, 'answers ignore').lean();
+  res.json({ suggestions: suggest(text, prompt.answers, prompt.ignore) });
 });
 
 // Every answer and its value, once the round is finished
