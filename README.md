@@ -4,7 +4,7 @@ A University of Dayton rare-answer trivia game (MongoDB, Express, React, Node).
 ## Run
     cp .env.example .env      # then set JWT_SECRET
     docker compose up --build
-Open http://localhost:8080
+Open http://localhost:3000
 
 ## Deploy
 Live: https://daytonflyerskrilly-fvcpcddzfkdmdtf9.westcentralus-01.azurewebsites.net
@@ -33,18 +33,59 @@ git push main  →  GitHub Actions  →  Docker Hub (:latest)  →  Webhook  →
   git push origin main
   ```
 
+## Editing questions
+Questions live in `server/data/questions.json`. Each one looks like this:
+
+```json
+{
+  "id": "geo-example",
+  "category": "geography",
+  "ignore": ["state"],
+  "question": "Name a ...",
+  "source": "Official page used to check the list",
+  "answers": {
+    "common": ["Name|alias|another alias"],
+    "medium": [],
+    "rare": [],
+    "one_in_a_krillion": [],
+    "fun_fact": "One short fact."
+  }
+}
+```
+
+- `id`: unique, and never change it once released.
+- `category`: `ud`, `college`, `screen`, `geography`, `music` or `sports`. Each day uses 2 `ud` and 1 of each other.
+- `ignore` (optional): filler words dropped before matching, so "premed major" matches "Pre-Med".
+- Capitals, spaces and punctuation are ignored, so no aliases are needed for those.
+- Use closed lists with an official source.
+
+## Validating questions
+Run this from the repo root before every push (needs Node, no install or database):
+
+    node server/validate.js
+
+It checks for:
+- missing or repeated ids and question text
+- unknown categories or tiers
+- a missing fun fact or common answer
+- anything other than exactly one moonshot (`one_in_a_krillion`) answer
+- blank answers, or two answers or aliases that match each other
+
+`OK: N questions` means it passed. Otherwise every problem is listed with its question id. For example, `"Dayton|UD" repeats "UD"` means two entries in that question match, so remove or merge one.
+
+"under two weeks" is only a note that a category will repeat soon. It does not fail the check.
+
+The validator does not check that answers are factually correct or that a list is complete.
+
+GitHub Actions runs it on pull requests and pushes to `main`. If it fails, no image is built.
+
+## Finding missing answers
+Rejected guesses are counted in the database. To list the top 100 locally while the app is running:
+
+    docker compose exec server npm run misses
+
+Add the real answers as aliases or new entries, then validate again.
+
 ## Layout
     client/src/   App.jsx, api.js, components/
-    server/       server.js, app.js, routing/, middleware/, models/, realtime/
-
-## API
-- POST /api/auth/register, /api/auth/login  { username, password } -> { token }
-- GET  /api/game/today   (Bearer token) -> { prompts, guesses }
-- POST /api/game/guess   (Bearer token) { promptId, answer } -> { correct, answer?, altitude }
-- Socket.IO event "leaderboard" (token in handshake auth)
-
-## Not built yet
-Admin question entry, login rate limiting, visual design.
-
-## TEST DEPLOYMENT
-this is testing the CI/CD pipeline
+    server/       server.js, app.js, routing/, middleware/, models/, realtime/, data/

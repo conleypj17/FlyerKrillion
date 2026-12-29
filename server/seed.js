@@ -1,32 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import Prompt from './models/Prompt.js';
 import { normalize } from './scoring.js';
-
-const TIERS = { common: 30, medium: 15, rare: 5, moonshot: 1, one_in_a_krillion: 1 }; // starting pick counts
-
-// Checks the whole file before anything is written
-function parse(questions) {
-  const ids = new Set();
-  return questions.map(q => {
-    if (!q.id || !q.question || ids.has(q.id)) throw new Error(`Missing or repeated id: ${q.id}`);
-    ids.add(q.id);
-    const seen = new Set();
-    const { fun_fact, ...tiers } = q.answers ?? {};
-    const answers = Object.entries(tiers).flatMap(([tier, entries]) => {
-      if (!TIERS[tier]) throw new Error(`${q.id}: unknown tier "${tier}"`);
-      return entries.map(entry => {
-        const [text, ...aliases] = entry.split('|').map(s => s.trim());
-        for (const name of new Set([text, ...aliases].map(normalize))) {
-          if (!name || seen.has(name)) throw new Error(`${q.id}: blank or repeated answer "${entry}"`);
-          seen.add(name);
-        }
-        return { text, aliases, tier, picks: TIERS[tier] };
-      });
-    });
-    if (!answers.length) throw new Error(`${q.id}: no answers`);
-    return { slug: q.id, text: q.question, funFact: q.funFact ?? fun_fact, answers };
-  });
-}
+import { parse } from './bank.js';
 
 export async function seed() {
   const file = new URL('./data/questions.json', import.meta.url);
