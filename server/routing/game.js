@@ -3,6 +3,7 @@ import Prompt from '../models/Prompt.js';
 import Run from '../models/Run.js';
 import DailySet from '../models/DailySet.js';
 import Miss from '../models/Miss.js';
+import { track } from '../events.js';
 import { pickDaily } from '../select.js';
 import { matchKey, altitude, today, levelOfTier } from '../scoring.js';
 import { broadcastLeaderboard } from '../realtime/index.js';
@@ -34,6 +35,18 @@ const record = (key, promptId, score, answer) => Run.updateOne(
   { $push: { guesses: { prompt: promptId, altitude: score, answer } }, $inc: { total: score } }
 );
 
+const secondsSince = date => Math.round((Date.now() - date) / 100) / 10;
+
+// Logged once, when the last question gets its score
+async function trackFinish(key, count) {
+  const run = await Run.findOne(key).lean();
+  if (run.guesses.length !== count) return;
+  track('round_finish', {
+    user: key.user, total: run.total,
+    seconds: run.startedAt ? secondsSince(run.startedAt) : undefined
+  });
+}
+
 router.get('/today', async (req, res) => {
   const day = today();
   const count = (await todaysPrompts(day)).length;
@@ -46,13 +59,19 @@ router.post('/next', async (req, res) => {
   const day = today();
   const key = { user: req.userId, day };
   const prompts = await todaysPrompts(day);
-  await Run.updateOne(key, { $setOnInsert: key }, { upsert: true });
+  const created = await Run.updateOne(
+    key, { $setOnInsert: { ...key, startedAt: new Date() } }, { upsert: true });
+  if (created.upsertedCount) track('round_start', { user: req.userId });
   let run = await Run.findOne(key).lean();
 
   // A question abandoned until time ran out scores 0
   const { prompt: openId, startedAt } = run.current ?? {};
   if (openId && Date.now() - startedAt >= LIMIT_MS) {
-    await record(key, openId, 0);
+    if ((await record(key, openId, 0)).modifiedCount) {
+      const slug = prompts.find(p => String(p._id) === openId)?.slug;
+      track('timeout', { user: req.userId, question: slug });
+      await trackFinish(key, prompts.length);
+    }
     run = await Run.findOne(key).lean();
   }
 
@@ -61,10 +80,11 @@ router.post('/next', async (req, res) => {
   if (!prompt) return res.json({ guesses: run.guesses });
 
   const id = String(prompt._id);
-  await Run.updateOne(
+  const opened = await Run.updateOne(
     { ...key, 'current.prompt': { $ne: id } },
     { $set: { current: { prompt: id, startedAt: new Date() } } }
   );
+  if (opened.modifiedCount) track('question_shown', { user: req.userId, question: prompt.slug });
   run = await Run.findOne(key).lean();
   res.json({
     guesses: run.guesses,
@@ -74,11 +94,12 @@ router.post('/next', async (req, res) => {
 });
 
 router.post('/guess', async (req, res) => {
-  const { promptId, answer } = req.body ?? {};
+  const { promptId, answer, usedSuggestion } = req.body ?? {};
   if (typeof answer !== 'string') return res.status(400).json({ error: 'Answer required' });
   const day = today();
   const key = { user: req.userId, day };
-  const prompt = (await todaysPrompts(day)).find(p => String(p._id) === promptId);
+  const prompts = await todaysPrompts(day);
+  const prompt = prompts.find(p => String(p._id) === promptId);
   const run = await Run.findOne(key).lean();
   if (!prompt || run?.current?.prompt !== promptId) {
     return res.status(409).json({ error: 'That question isn’t open. Refresh the page.' });
@@ -90,6 +111,15 @@ router.post('/guess', async (req, res) => {
     : prompt.answers.find(a => [a.text, ...a.aliases].some(t => matchKey(t, prompt.ignore) === guess));
   const score = match ? altitude(match.tier) : 0;
 
+  const event = {
+    user: req.userId,
+    question: prompt.slug,
+    text: answer.trim().slice(0, 60),
+    correct: !!match,
+    usedSuggestion: usedSuggestion === true,
+    seconds: secondsSince(run.current.startedAt)
+  };
+
   // A wrong answer doesn't use up the question until the clock runs out
   if (!match && Date.now() - run.current.startedAt < LIMIT_MS) {
     const miss = answer.trim().toLowerCase().slice(0, 60);
@@ -98,6 +128,7 @@ router.post('/guess', async (req, res) => {
       await Miss.updateOne({ slug: prompt.slug, guess: miss }, { $inc: { count: 1 } }, { upsert: true })
         .catch(err => console.error('Miss log failed', err.message));
     }
+    if (miss) track('guess', event);
     return res.json({ notFound: true });
   }
 
@@ -107,6 +138,8 @@ router.post('/guess', async (req, res) => {
   if (match) {
     await Prompt.updateOne({ _id: promptId, 'answers._id': match._id }, { $inc: { 'answers.$.picks': 1 } });
   }
+  track(match ? 'guess' : 'timeout', event);
+  await trackFinish(key, prompts.length);
   await broadcastLeaderboard();
   res.json({
     correct: !!match, timedOut: !match, answer: match?.text, altitude: score,

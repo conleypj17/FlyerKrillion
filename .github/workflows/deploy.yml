@@ -9,12 +9,22 @@ on:
 jobs:
   validate:
     runs-on: ubuntu-latest
+    services:
+      mongo:
+        image: mongo:7
+        ports: ['27017:27017']
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 24
       - run: node server/validate.js
+      - run: npm install
+        working-directory: server
+      - run: npm test
+        working-directory: server
+        env:
+          TEST_MONGO_URI: mongodb://localhost:27017
 
   build:
     needs: validate
@@ -31,4 +41,5 @@ jobs:
         uses: docker/build-push-action@v7
         with:
           push: ${{ github.event_name == 'push' }}
+          build-args: APP_VERSION=${{ github.sha }}
           tags: conleypj17/patricks_repo:latest
