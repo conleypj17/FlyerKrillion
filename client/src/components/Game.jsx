@@ -128,7 +128,7 @@ export default function Game({ token, onFly }) {
     if (e && !answer.trim()) return;
     sending.current = true;
     try {
-      const r = await sendGuess(question._id, answer);
+      const r = await sendGuess(question._id, answer, accepted.current);
       if (r.notFound) { // not an answer: try again while time remains
         sending.current = false;
         if (secondsLeft === 0) return setTimeout(submit, 400); // clock skew: ask again

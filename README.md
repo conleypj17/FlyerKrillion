@@ -86,6 +86,33 @@ Rejected guesses are counted in the database. To list the top 100 locally while 
 
 Add the real answers as aliases or new entries, then validate again.
 
+## Tests
+    cd server
+    npm install
+    npm test
+
+The unit tests need nothing else. The API test also needs a throwaway MongoDB, or it is skipped:
+
+    docker run --rm -d -p 27017:27017 mongo:7
+    TEST_MONGO_URI=mongodb://localhost:27017 npm test
+
+In PowerShell, run `$env:TEST_MONGO_URI="mongodb://localhost:27017"` and then `npm test`.
+
+## Usage tracking
+Events are saved in the `events` collection of the `rareflyer_analytics` database (override with `ANALYTICS_DB`).
+
+| Event | When |
+|---|---|
+| `signup`, `login` | Account created, password login |
+| `round_start`, `round_finish` | First and last question of a day (`finish` has `total` and `seconds`) |
+| `question_shown` | A question's clock starts |
+| `guess` | An answer, with `text`, `correct`, `seconds`, `usedSuggestion` |
+| `timeout` | A question ended with no answer |
+
+Set `DEPLOYMENT_NAME` (for example `prod` or `staging`) on each server and filter charts by it. The database user needs write access to the analytics database.
+
+In Atlas Charts, add `events` as a data source. For daily players, filter `type` to `round_start`, put `day` on the X axis and count unique `user` values on the Y axis.
+
 ## Layout
     client/src/   App.jsx, api.js, components/
     server/       server.js, app.js, routing/, middleware/, models/, realtime/, data/

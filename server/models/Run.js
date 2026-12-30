@@ -6,7 +6,8 @@ const schema = new mongoose.Schema({
   day: { type: String, required: true },
   guesses: [{ _id: false, prompt: String, altitude: Number, answer: String }],
   total: { type: Number, default: 0 },
-  current: { prompt: String, startedAt: Date } // the question on the clock
+  current: { prompt: String, startedAt: Date }, // the question on the clock
+  startedAt: Date // when the round began
 });
 schema.index({ user: 1, day: 1 }, { unique: true });
 schema.index({ day: 1, total: -1 });

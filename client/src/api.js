@@ -19,6 +19,7 @@ async function request(path, body) {
 export const authenticate = (mode, username, password) => request(`/auth/${mode}`, { username, password });
 export const getToday = () => request('/game/today');
 export const nextQuestion = () => request('/game/next', {});
-export const sendGuess = (promptId, answer) => request('/game/guess', { promptId, answer });
+export const sendGuess = (promptId, answer, usedSuggestion) =>
+  request('/game/guess', { promptId, answer, usedSuggestion });
 export const getRecap = () => request('/game/recap');
 export const getSuggestions = (promptId, text) => request('/game/suggest', { promptId, text });
