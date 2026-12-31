@@ -199,11 +199,12 @@ export default function Game({ token, onFly }) {
         </div>
         <form onSubmit={submit}>
           <input ref={inputRef} autoFocus value={answer} placeholder="Type your answer"
+            autoComplete="off" autoCorrect="off" spellCheck={false} enterKeyHint="send"
             onChange={e => { accepted.current = false; setAnswer(e.target.value); setNotFound(false); }}
             onKeyDown={onKeyDown} disabled={secondsLeft === 0} />
           {suggestions.length > 0 && secondsLeft > 0 && (
             <div className="suggest">
-              <p className="hint">Did you mean… (Enter or Tab to use)</p>
+              <p className="hint">Did you mean… (tap, Enter or Tab to use)</p>
               <ul role="listbox" aria-label="Did you mean">
                 {suggestions.map((s, i) => (
                   <li key={s} role="option" aria-selected={i === pick} className={i === pick ? 'on' : ''}
