@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { parse, DAILY_MIX } from '../bank.js';
+import { weekStart } from '../boards.js';
 import { pickDaily } from '../select.js';
 import { matchKey, altitude } from '../scoring.js';
 import { suggest } from '../suggest.js';
@@ -39,6 +40,11 @@ test('rarer tiers climb higher', () => {
   assert.ok(altitude('common') < altitude('medium'));
   assert.ok(altitude('medium') < altitude('rare'));
   assert.ok(altitude('rare') < altitude('one_in_a_krillion'));
+});
+
+test('weeks start on Monday', () => {
+  assert.equal(weekStart('2027-01-03'), '2026-12-28'); // Sunday
+  assert.equal(weekStart('2027-01-04'), '2027-01-04'); // Monday
 });
 
 test('suggestions fix a typo', () => {

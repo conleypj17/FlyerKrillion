@@ -86,6 +86,9 @@ Rejected guesses are counted in the database. To list the top 100 locally while 
 
 Add the real answers as aliases or new entries, then validate again.
 
+## Daily rules and leaderboards
+Each account gets one round per day. Days roll over at midnight Eastern and weeks start Monday. Leaderboards count finished rounds only and rank by total feet, then fewer flights, then username. "Big Dawg" is whoever is first this week.
+
 ## Tests
     cd server
     npm install

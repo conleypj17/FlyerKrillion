@@ -4,6 +4,7 @@ import Run from '../models/Run.js';
 import DailySet from '../models/DailySet.js';
 import Miss from '../models/Miss.js';
 import { track } from '../events.js';
+import { leaderboards } from '../boards.js';
 import { pickDaily } from '../select.js';
 import { matchKey, altitude, today, levelOfTier } from '../scoring.js';
 import { broadcastLeaderboard } from '../realtime/index.js';
@@ -47,6 +48,9 @@ async function trackFinish(key, count) {
   });
 }
 
+router.get('/leaderboards', async (req, res) => {
+  res.json(await leaderboards(req.userId, today()));
+});
 router.get('/today', async (req, res) => {
   const day = today();
   const count = (await todaysPrompts(day)).length;

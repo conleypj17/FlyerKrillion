@@ -58,11 +58,24 @@ test('a full round scores, logs events and unlocks the recap', { skip: !uri && '
   }
 
   assert.equal((await call('/game/recap')).status, 200);
+  // One official flight a day
+  assert.equal((await call('/game/next', {})).prompt, undefined);
+  const boards = await call('/game/leaderboards');
+  assert.equal(boards.bigDawg, 'tester');
+  assert.equal(boards.week.me.rank, 1);
+  assert.equal(boards.all.me.flights, 1);
+
+  // Simultaneous starts still make one run, and unfinished runs are not ranked
+  ({ token } = await call('/auth/register', { username: 'second', password: 'password123' }));
+  await Promise.all([1, 2, 3, 4, 5].map(() => call('/game/next', {})));
+  assert.equal(await mongoose.connection.collection('runs').countDocuments(), 2);
+  assert.equal((await call('/game/leaderboards')).all.me, null);
+
   await flush();
   const count = type => Event.countDocuments({ type, deployment: 'test' });
-  assert.equal(await count('signup'), 1);
-  assert.equal(await count('round_start'), 1);
-  assert.equal(await count('question_shown'), 7);
+  assert.equal(await count('signup'), 2);
+  assert.equal(await count('round_start'), 2);
+  assert.equal(await count('question_shown'), 8);
   assert.equal(await count('guess'), 13);
   assert.equal(await count('timeout'), 1);
   assert.equal(await count('round_finish'), 1);
