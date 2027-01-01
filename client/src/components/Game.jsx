@@ -3,6 +3,7 @@ import { getSuggestions, getToday, nextQuestion, sendGuess } from '../api.js';
 import { FEEDBACK_EMAIL } from '../brand.js';
 import { LEVELS, climbMs, levelOf } from '../levels.js';
 import Recap from './Recap.jsx';
+import Leaderboard, { Dawg, useBoards } from './Leaderboard.jsx';
 
 const SECONDS = 30;
 
@@ -14,6 +15,7 @@ const Hud = ({ n, count, total }) => (
 );
 
 export default function Game({ token, onFly }) {
+  const boards = useBoards(token);
   const [data, setData] = useState(null);
   const [phase, setPhase] = useState('home'); // home, takeoff, question, climbing, result, done
   const [question, setQuestion] = useState(null);
@@ -128,7 +130,7 @@ export default function Game({ token, onFly }) {
     if (e && !answer.trim()) return;
     sending.current = true;
     try {
-      const r = await sendGuess(question._id, answer);
+      const r = await sendGuess(question._id, answer, accepted.current);
       if (r.notFound) { // not an answer: try again while time remains
         sending.current = false;
         if (secondsLeft === 0) return setTimeout(submit, 400); // clock skew: ask again
@@ -152,7 +154,7 @@ export default function Game({ token, onFly }) {
     }
   }
 
-  if (phase === 'done') return <Recap token={token} />;
+  if (phase === 'done') return <Recap boards={boards} />;
   if (!data) return <section className="ticket">{error || 'Loading…'}</section>;
 
   const answered = data.guesses.length;
@@ -160,8 +162,11 @@ export default function Game({ token, onFly }) {
 
   if (phase === 'home') {
     return (
+      <>
       <section className="ticket">
+        {boards?.bigDawg && <p className="stand"><Dawg /> Top of the porch this week: <b>{boards.bigDawg}</b></p>}
         <h2>Today’s Flight Plan</h2>
+        <p><b>{answered ? 'Your flight is still in the air.' : 'You haven’t flown today.'}</b> One official flight a day.</p>
         <ol className="rules">
           <li>{data.count} questions, {SECONDS} seconds each.</li>
           <li>Name something that fits. The rarer your answer, the higher you climb.</li>
@@ -177,6 +182,8 @@ export default function Game({ token, onFly }) {
           {answered ? `Resume flight (question ${answered + 1})` : 'Roll ’Yers!'}
         </button>
       </section>
+      <Leaderboard boards={boards} />
+      </>
     );
   }
 
@@ -199,11 +206,12 @@ export default function Game({ token, onFly }) {
         </div>
         <form onSubmit={submit}>
           <input ref={inputRef} autoFocus value={answer} placeholder="Type your answer"
+            autoComplete="off" autoCorrect="off" spellCheck={false} enterKeyHint="send"
             onChange={e => { accepted.current = false; setAnswer(e.target.value); setNotFound(false); }}
             onKeyDown={onKeyDown} disabled={secondsLeft === 0} />
           {suggestions.length > 0 && secondsLeft > 0 && (
             <div className="suggest">
-              <p className="hint">Did you mean… (Enter or Tab to use)</p>
+              <p className="hint">Did you mean… (tap, Enter or Tab to use)</p>
               <ul role="listbox" aria-label="Did you mean">
                 {suggestions.map((s, i) => (
                   <li key={s} role="option" aria-selected={i === pick} className={i === pick ? 'on' : ''}

@@ -2,13 +2,13 @@ import { useEffect, useState } from 'react';
 import { getRecap } from '../api.js';
 import { LEVELS, levelOf } from '../levels.js';
 import { AltitudeChart, StandingChart } from './Charts.jsx';
-import Leaderboard from './Leaderboard.jsx';
+import Leaderboard, { Dawg } from './Leaderboard.jsx';
 
 // Rarity tier, header label, and the atmosphere level it belongs to
 const TIERS = [['moonshot', 'Moonshot', 4], ['rare', 'Rare', 3], ['medium', 'Medium', 2], ['common', 'Common', 1]];
 const tierOf = t => (t === 'one_in_a_krillion' ? 'moonshot' : TIERS.some(([k]) => k === t) ? t : 'common');
 
-export default function Recap({ token }) {
+export default function Recap({ boards }) {
   const [recap, setRecap] = useState(null);
   const [error, setError] = useState('');
 
@@ -23,10 +23,13 @@ export default function Recap({ token }) {
   recap.questions.forEach((q, i) => { if (q.yourAltitude > 0) (mine[levelOf(q.yourAltitude)] ??= []).push(i + 1); });
   const best = Math.max(0, ...recap.questions.map(q => levelOf(q.yourAltitude)));
 
+  const ranks = [['day', 'Today'], ['week', 'This week'], ['all', 'All-time']];
+
   return (
     <>
       <section className="ticket">
         <h2>Flight Report</h2>
+        {boards?.week.me?.rank === 1 && <p className="stand"><Dawg /> You’re ruling the porch this week!</p>}
         <p className="total">{recap.total.toLocaleString()} ft</p>
         {best > 0 && (
           <p>Best answer: <span className="chip" style={{ background: LEVELS[best].color, color: LEVELS[best].fg }}>{LEVELS[best].name}</span></p>
@@ -35,12 +38,22 @@ export default function Recap({ token }) {
           {standing.percent !== null ? `Better than ${standing.percent}% of players today` : 'You’re the first flyer today!'}
         </p>
         <StandingChart standing={standing} total={recap.total} />
-        <small>
+        <ul className="ranks">
+          {boards && ranks.map(([key, label]) => boards[key].me && (
+            <li key={key}>{label}<b>#{boards[key].me.rank} of {boards[key].players}</b></li>
+          ))}
+        </ul>
+        <p className="big">Wheels down, Flyer. Go brag on the porch!</p>
+        <p>Your next official flight boards after midnight Eastern. Come back and defend your spot.</p>
+        <button className="btn" onClick={() => document.getElementById('boards')?.scrollIntoView({ behavior: 'smooth' })}>
+          See the leaderboards
+        </button>
+        <p><small>
           {standing.players} {standing.players === 1 ? 'flyer has' : 'flyers have'} finished today. That’s the gUD Life! Come back tomorrow for a new flight.
-        </small>
+        </small></p>
       </section>
 
-      <Leaderboard token={token} />
+      <Leaderboard boards={boards} />
 
       <section className="ticket">
         <h2>The Atmosphere</h2>
