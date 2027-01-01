@@ -1,6 +1,7 @@
 [
   {
     "id": "a10-schools",
+    "category": "sports",
     "question": "Name a full member school of the Atlantic 10",
     "source": "https://atlantic10.com (2026-27 basketball pairings)",
     "answers": {
@@ -31,6 +32,7 @@
   },
   {
     "id": "a10-states",
+    "category": "geography",
     "question": "Name a state (or district) that has an Atlantic 10 school",
     "source": "Derived from the A-10 member list",
     "answers": {
@@ -56,6 +58,7 @@
   },
   {
     "id": "general-01-light-beer",
+    "category": "college",
     "question": "Name a type of light beer",
     "source": "https://www.nielseniq.com (2026 U.S. light beer sales); https://www.beeradvocate.com (accessed 2026-12-21)",
     "answers": {
@@ -95,6 +98,7 @@
   },
   {
     "id": "general-01-energy-drinks",
+    "category": "college",
     "question": "Name a popular energy drink",
     "source": "Energy drink brands",
     "answers": {
@@ -132,6 +136,7 @@
   },
   {
     "id": "general-02-hard-liquor",
+    "category": "college",
     "question": "Name a type of hard liquor",
     "source": "https://nielseniq.com (2026 U.S. spirits sales); https://grokipedia.com/page/Rumple_Minze (Rumpleminze, accessed 2026-12-21)",
     "answers": {
@@ -175,6 +180,7 @@
   },
   {
     "id": "general-03-wine",
+    "category": "college",
     "question": "Name a type of wine",
     "source": "https://www.wineaustralia.com (2026 U.S. wine consumer survey); https://www.vinetur.com (2026 U.S. wine market data); https://www.wine-searcher.com (rarest wine grapes, accessed 2026-12-21); https://www.nytimes.com (Himbertscha, accessed 2026-12-21)",
     "answers": {
@@ -283,6 +289,7 @@
   },
   {
     "id": "general-04-marvel-movie",
+    "category": "screen",
     "question": "Name a Marvel movie",
     "source": "https://marvelwatchorder.com/marvel-movies-box-office/ (2026 box office rankings); https://grokipedia.com/page/List_of_films_based_on_Marvel_Comics_publications (full release chronology); https://archive.org/details/fantastic-four-1994-unreleased (1994 unreleased film, accessed 2026-12-21)",
     "answers": {
@@ -363,6 +370,7 @@
   },
   {
     "id": "general-05-marvel-tv-show",
+    "category": "screen",
     "question": "Name a Marvel TV show",
     "source": "https://en.wikipedia.org/wiki/List_of_television_series_based_on_Marvel_Comics_publications (full live-action and animated catalog, accessed 2026-12-21); https://www.imdb.com (Marvel TV rankings); https://screenrant.com/marvel-superhero-cartoons-nobody-remembers/ (forgotten animated series); https://lostmediawiki.com (unaired pilots, accessed 2026-12-21)",
     "answers": {
@@ -458,6 +466,7 @@
   },
   {
     "id": "general-06-dwts-winner",
+    "category": "screen",
     "question": "Name a Dancing with the Stars winner",
     "source": "https://www.hollywoodreporter.com/lists/dancing-with-the-stars-winners-list/ (2026-11-25); https://www.tvline.com/lists/dancing-with-the-stars-winners-ranked-best-worst-dwts/ (2025-11-29)",
     "answers": {
@@ -509,6 +518,7 @@
   },
   {
     "id": "general-07-reason-to-skip-class",
+    "category": "college",
     "question": "Name a reason to skip class",
     "source": "https://www.udayton.edu/life/things-to-do/index.php (student life/traditions, accessed 2026-12-21); user-provided UD student lore for Blue Beer Day/Blue Beer",
     "answers": {
@@ -546,6 +556,7 @@
   },
   {
     "id": "general-08-drinking-game",
+    "category": "college",
     "question": "Name a drinking game",
     "source": "https://en.wikipedia.org/wiki/List_of_drinking_games (accessed 2026-12-21); https://www.collegepartyguru.com/drinking-games (accessed 2026-12-21)",
     "answers": {
@@ -599,6 +610,10 @@
   },
   {
     "id": "general-09-college-major",
+    "category": "college",
+    "ignore": [
+      "major"
+    ],
     "question": "Name a college major",
     "source": "https://nces.ed.gov/ipeds/cipcode/ (CIP 2020 classification, all degree fields, accessed 2026-12-21); https://www.collegeboard.org (most popular majors, accessed 2026-12-21); https://www.usnews.com/education/best-colleges (rare majors, accessed 2026-12-21)",
     "answers": {
@@ -729,6 +744,10 @@
   },
   {
     "id": "ud-01-residence-halls",
+    "category": "ud",
+    "ignore": [
+      "hall"
+    ],
     "question": "Name a current or former University of Dayton residence hall",
     "source": "https://udayton.edu/life/housing/on-campus/index.php; https://libguides.udayton.edu/c.php?g=15315&p=82737 (accessed 2026-12-21)",
     "answers": {
@@ -752,6 +771,7 @@
   },
   {
     "id": "ud-02-bars-clubs-fun-spots",
+    "category": "ud",
     "question": "Name a bar, club, or fun spot at or right next to the University of Dayton campus",
     "source": "https://www.udayton.edu/life/things-to-do/index.php; https://www.yelp.com/search?find_desc=bars&find_loc=University+of+Dayton (accessed 2026-12-21)",
     "answers": {
@@ -778,6 +798,7 @@
   },
   {
     "id": "ud-03-daydrink-themes",
+    "category": "ud",
     "question": "Name a theme for a University of Dayton daydrink",
     "source": "https://www.udayton.edu/life/things-to-do/index.php; student daydrink event listings (accessed 2026-12-21)",
     "answers": {
@@ -803,6 +824,7 @@
   },
   {
     "id": "ud-04-student-neighborhood-streets",
+    "category": "ud",
     "question": "Name a street in the University of Dayton student neighborhood",
     "source": "https://udayton.edu/life/housing/student-neighborhood/index.php; UD campus/student neighborhood map (accessed 2026-12-21)",
     "answers": {
@@ -838,6 +860,7 @@
   },
   {
     "id": "ud-05-dayton-mbb-players-since-2000",
+    "category": "ud",
     "question": "Name a University of Dayton men's basketball player since 2000",
     "source": "https://www.sports-reference.com/cbb/schools/dayton/men/ (season rosters 2000-01 through 2024-25); https://daytonflyers.com/sports/mens-basketball/roster (accessed 2026-12-21)",
     "answers": {
@@ -930,6 +953,7 @@
   },
   {
     "id": "ud-06-dayton-wbb-players-since-2000",
+    "category": "ud",
     "question": "Name a University of Dayton women's basketball player since 2000",
     "source": "https://www.sports-reference.com/cbb/schools/dayton/women/ (season rosters 2000-01 through 2025-26); https://daytonflyers.com/sports/womens-basketball/roster (accessed 2026-12-21)",
     "answers": {
@@ -1000,6 +1024,7 @@
   },
   {
     "id": "ud-07-dayton-mbb-coaches",
+    "category": "ud",
     "question": "Name a University of Dayton men's basketball head coach",
     "source": "https://en.wikipedia.org/wiki/List_of_Dayton_Flyers_men%27s_basketball_head_coaches (all 20 head coaches); https://www.sports-reference.com/cbb/schools/dayton/men/coaches.html (accessed 2026-12-21)",
     "answers": {
@@ -1037,6 +1062,7 @@
   },
   {
     "id": "ud-08-presidents",
+    "category": "ud",
     "question": "Name a president of the University of Dayton",
     "source": "https://libguides.udayton.edu/udhistory/presidents (University of Dayton History: Presidents); https://www.daytondailynews.com/news/after-years-curran-will-leave-behind-very-different/FZweOWxqzKEufuHXeqw8wN/ (complete numbered list of presidents); https://udayton.edu/president/about (Eric F. Spina, current president, accessed 2026-12-21)",
     "answers": {
@@ -1072,6 +1098,7 @@
   },
   {
     "id": "ud-09-student-launchpad-links",
+    "category": "ud",
     "question": "Name a link under Student Launchpad in Dayton Porches",
     "source": "https://porches.udayton.edu (Student Launchpad links, accessed 2026-12-21)",
     "answers": {
@@ -1097,6 +1124,7 @@
   },
   {
     "id": "ud-10-student-organization-names",
+    "category": "ud",
     "question": "Name a recognized student organization at the University of Dayton",
     "source": "https://udayton.edu (Student Organizations, accessed 2026-12-22)",
     "answers": {
@@ -1354,6 +1382,7 @@
   },
   {
     "id": "ud-11-dining-venues",
+    "category": "ud",
     "question": "Name a dining venue at the University of Dayton",
     "source": "University of Dayton campus dining venues (accessed 2026-12-22)",
     "answers": {
@@ -1382,6 +1411,7 @@
   },
   {
     "id": "ud-12-campus-buildings-recreational-areas",
+    "category": "ud",
     "question": "Name a building or recreational area on the University of Dayton campus",
     "source": "University of Dayton campus buildings and facilities (accessed 2026-12-22)",
     "answers": {
@@ -1430,6 +1460,7 @@
   },
   {
     "id": "ud-13-academic-programs",
+    "category": "ud",
     "question": "Name a University of Dayton undergraduate degree, graduate degree, PhD, minor, or certificate",
     "source": "https://udayton.edu/academics/programs/index.php (University of Dayton Academic Programs, accessed 2026-12-22)",
     "answers": {
@@ -1526,6 +1557,10 @@
   },
   {
     "id": "ud-14-club-sports",
+    "category": "ud",
+    "ignore": [
+      "club"
+    ],
     "question": "Name a club sport at the University of Dayton",
     "source": "https://udayton.edu/life/health-wellbeing/campus-recreation/programs/sport-clubs.php",
     "answers": {
@@ -1567,6 +1602,7 @@
   },
   {
     "id": "ud-academic-units",
+    "category": "ud",
     "question": "Name UD's college or one of its schools",
     "source": "https://udayton.edu (academics menu)",
     "answers": {
@@ -1584,6 +1620,1016 @@
         "School of Law|Law|Law School"
       ],
       "fun_fact": "UD's School of Law first opened in 1922 as a night school, closed in 1935 during the Great Depression, and didn't reopen until 1974."
+    }
+  },
+  {
+    "id": "geo-tennessee-borders",
+    "category": "geography",
+    "question": "Name a state that borders Tennessee",
+    "source": "US map",
+    "answers": {
+      "common": [
+        "Kentucky|KY",
+        "Georgia|GA",
+        "Alabama|AL"
+      ],
+      "medium": [
+        "North Carolina|NC",
+        "Mississippi|MS",
+        "Virginia|VA"
+      ],
+      "rare": [
+        "Arkansas|AR"
+      ],
+      "one_in_a_krillion": [
+        "Missouri|MO"
+      ],
+      "fun_fact": "Tennessee and Missouri each border eight states, the most of any state."
+    }
+  },
+  {
+    "id": "geo-south-america",
+    "category": "geography",
+    "question": "Name a country in South America",
+    "source": "UN member states",
+    "answers": {
+      "common": [
+        "Brazil|Brasil",
+        "Argentina",
+        "Colombia",
+        "Peru"
+      ],
+      "medium": [
+        "Chile",
+        "Venezuela",
+        "Ecuador",
+        "Bolivia"
+      ],
+      "rare": [
+        "Uruguay",
+        "Paraguay",
+        "Guyana"
+      ],
+      "one_in_a_krillion": [
+        "Suriname|Surinam"
+      ],
+      "fun_fact": "Brazil borders every South American country except Chile and Ecuador."
+    }
+  },
+  {
+    "id": "sports-afc-teams",
+    "category": "sports",
+    "question": "Name an NFL team in the AFC",
+    "source": "nfl.com/teams",
+    "answers": {
+      "common": [
+        "Chiefs|Kansas City|Kansas City Chiefs",
+        "Bills|Buffalo|Buffalo Bills",
+        "Bengals|Cincinnati|Cincy|Cincinnati Bengals",
+        "Ravens|Baltimore|Baltimore Ravens"
+      ],
+      "medium": [
+        "Steelers|Pittsburgh|Pittsburgh Steelers",
+        "Patriots|New England|Pats|New England Patriots",
+        "Dolphins|Miami|Miami Dolphins",
+        "Browns|Cleveland|Cleveland Browns",
+        "Broncos|Denver|Denver Broncos",
+        "Jets|New York Jets|NY Jets"
+      ],
+      "rare": [
+        "Chargers|Los Angeles Chargers|LA Chargers",
+        "Raiders|Las Vegas|Las Vegas Raiders",
+        "Texans|Houston|Houston Texans",
+        "Colts|Indianapolis|Indy|Indianapolis Colts",
+        "Jaguars|Jacksonville|Jags|Jacksonville Jaguars"
+      ],
+      "one_in_a_krillion": [
+        "Titans|Tennessee|Tennessee Titans"
+      ],
+      "fun_fact": "The Browns, Jaguars and Texans are the AFC teams that have never played in a Super Bowl."
+    }
+  },
+  {
+    "id": "music-taylor-swift-albums",
+    "category": "music",
+    "question": "Name a Taylor Swift studio album",
+    "source": "taylorswift.com",
+    "answers": {
+      "common": [
+        "1989",
+        "Fearless",
+        "Red",
+        "Folklore"
+      ],
+      "medium": [
+        "Midnights",
+        "Lover",
+        "Reputation|Rep",
+        "The Tortured Poets Department|Tortured Poets|TTPD"
+      ],
+      "rare": [
+        "Speak Now",
+        "Evermore",
+        "The Life of a Showgirl|Life of a Showgirl|Showgirl"
+      ],
+      "one_in_a_krillion": [
+        "Taylor Swift|Debut|Self Titled"
+      ],
+      "fun_fact": "1989 is named for the year Taylor Swift was born."
+    }
+  },
+  {
+    "id": "screen-best-picture-2010s",
+    "category": "screen",
+    "question": "Name a Best Picture Oscar winner released from 2010 to 2019",
+    "source": "oscars.org",
+    "answers": {
+      "common": [
+        "Parasite",
+        "The King's Speech|King's Speech",
+        "12 Years a Slave|Twelve Years a Slave"
+      ],
+      "medium": [
+        "Green Book",
+        "Moonlight",
+        "Argo",
+        "The Shape of Water|Shape of Water"
+      ],
+      "rare": [
+        "Birdman",
+        "Spotlight"
+      ],
+      "one_in_a_krillion": [
+        "The Artist|Artist"
+      ],
+      "fun_fact": "Parasite was the first film not in English to win Best Picture."
+    }
+  },
+  {
+    "id": "screen-house-stark",
+    "category": "screen",
+    "question": "Name a member of House Stark who appears in Game of Thrones, House of the Dragon or A Knight of the Seven Kingdoms",
+    "source": "HBO cast lists",
+    "answers": {
+      "common": [
+        "Arya|Arya Stark",
+        "Sansa|Sansa Stark",
+        "Ned|Eddard|Ned Stark|Eddard Stark",
+        "Jon Snow|Jon|Jon Stark"
+      ],
+      "medium": [
+        "Robb|Robb Stark",
+        "Bran|Brandon|Bran Stark|Brandon Stark",
+        "Catelyn|Cat|Catelyn Stark"
+      ],
+      "rare": [
+        "Rickon|Rickon Stark",
+        "Benjen|Benjen Stark|Uncle Benjen",
+        "Talisa|Talisa Stark",
+        "Lyanna|Lyanna Stark"
+      ],
+      "one_in_a_krillion": [
+        "Cregan|Cregan Stark"
+      ],
+      "fun_fact": "The Stark words are \"Winter is Coming.\""
+    }
+  },
+  {
+    "id": "screen-death-eaters",
+    "category": "screen",
+    "question": "Name a Death Eater from Harry Potter",
+    "source": "hp-lexicon.org",
+    "answers": {
+      "common": [
+        "Bellatrix Lestrange|Bellatrix|Lestrange",
+        "Lucius Malfoy|Lucius",
+        "Severus Snape|Snape|Severus",
+        "Draco Malfoy|Draco|Malfoy"
+      ],
+      "medium": [
+        "Peter Pettigrew|Wormtail|Pettigrew",
+        "Barty Crouch Jr|Barty Crouch|Crouch",
+        "Corban Yaxley|Yaxley",
+        "Alecto Carrow|Alecto|Carrow",
+        "Amycus Carrow|Amycus",
+        "Igor Karkaroff|Karkaroff",
+        "Regulus Black|Regulus|RAB"
+      ],
+      "rare": [
+        "Antonin Dolohov|Dolohov",
+        "Walden Macnair|Macnair",
+        "Avery",
+        "Nott",
+        "Crabbe",
+        "Goyle",
+        "Augustus Rookwood|Rookwood",
+        "Thorfinn Rowle|Rowle",
+        "Travers",
+        "Mulciber",
+        "Evan Rosier|Rosier",
+        "Rodolphus Lestrange|Rodolphus",
+        "Rabastan Lestrange|Rabastan",
+        "Selwyn",
+        "Jugson",
+        "Gibbon"
+      ],
+      "one_in_a_krillion": [
+        "Wilkes"
+      ],
+      "fun_fact": "The Dark Mark burns when Voldemort summons his Death Eaters."
+    }
+  },
+  {
+    "id": "geo-million-cities",
+    "category": "geography",
+    "question": "Name a U.S. city with more than 1 million people",
+    "source": "Census Vintage 2025 estimates (city limits)",
+    "answers": {
+      "common": [
+        "New York|NYC|New York City",
+        "Los Angeles|LA",
+        "Chicago"
+      ],
+      "medium": [
+        "Houston",
+        "Phoenix",
+        "Philadelphia|Philly"
+      ],
+      "rare": [
+        "San Antonio",
+        "San Diego",
+        "Dallas",
+        "Fort Worth|Ft Worth",
+        "Austin"
+      ],
+      "one_in_a_krillion": [
+        "Jacksonville"
+      ],
+      "fun_fact": "Fort Worth passed Jacksonville in the 2025 Census estimates."
+    }
+  },
+  {
+    "id": "geo-germany-borders",
+    "category": "geography",
+    "question": "Name a country that borders Germany",
+    "source": "Map of Europe",
+    "answers": {
+      "common": [
+        "France",
+        "Poland",
+        "Austria"
+      ],
+      "medium": [
+        "Switzerland",
+        "Netherlands|Holland|The Netherlands",
+        "Belgium"
+      ],
+      "rare": [
+        "Denmark",
+        "Czechia|Czech Republic"
+      ],
+      "one_in_a_krillion": [
+        "Luxembourg"
+      ],
+      "fun_fact": "Germany borders nine countries."
+    }
+  },
+  {
+    "id": "music-beatles-albums",
+    "category": "music",
+    "question": "Name a Beatles studio album",
+    "source": "thebeatles.com",
+    "answers": {
+      "common": [
+        "Abbey Road",
+        "The White Album|White Album|The Beatles",
+        "Sgt. Pepper's Lonely Hearts Club Band|Sgt Pepper|Sergeant Pepper|Sgt Peppers"
+      ],
+      "medium": [
+        "Revolver",
+        "Rubber Soul",
+        "Let It Be",
+        "Help!"
+      ],
+      "rare": [
+        "Please Please Me",
+        "With the Beatles",
+        "A Hard Day's Night|Hard Day's Night",
+        "Magical Mystery Tour",
+        "Yellow Submarine"
+      ],
+      "one_in_a_krillion": [
+        "Beatles for Sale"
+      ],
+      "fun_fact": "Abbey Road is named after the London street where the band recorded."
+    }
+  },
+  {
+    "id": "music-rumours-songs",
+    "category": "music",
+    "question": "Name a song on Fleetwood Mac's Rumours",
+    "source": "fleetwoodmac.com (original 1977 track list)",
+    "answers": {
+      "common": [
+        "Dreams",
+        "The Chain|Chain",
+        "Go Your Own Way"
+      ],
+      "medium": [
+        "Don't Stop",
+        "Songbird",
+        "You Make Loving Fun",
+        "Gold Dust Woman"
+      ],
+      "rare": [
+        "Second Hand News|Secondhand News",
+        "Never Going Back Again",
+        "I Don't Want to Know"
+      ],
+      "one_in_a_krillion": [
+        "Oh Daddy"
+      ],
+      "fun_fact": "Rumours won the Grammy for Album of the Year."
+    }
+  },
+  {
+    "id": "sports-big-ten",
+    "category": "sports",
+    "question": "Name a school in the Big Ten",
+    "source": "bigten.org",
+    "answers": {
+      "common": [
+        "Ohio State|OSU",
+        "Michigan",
+        "Penn State|PSU"
+      ],
+      "medium": [
+        "Michigan State|MSU",
+        "Indiana|IU",
+        "Purdue",
+        "Wisconsin",
+        "Iowa",
+        "USC|Southern California",
+        "UCLA"
+      ],
+      "rare": [
+        "Illinois",
+        "Minnesota",
+        "Nebraska",
+        "Oregon",
+        "Washington",
+        "Maryland",
+        "Northwestern"
+      ],
+      "one_in_a_krillion": [
+        "Rutgers"
+      ],
+      "fun_fact": "The Big Ten has 18 schools."
+    }
+  },
+  {
+    "id": "sports-summer-olympics",
+    "category": "sports",
+    "question": "Name a city that has hosted the Summer Olympics",
+    "source": "olympics.com",
+    "answers": {
+      "common": [
+        "Paris",
+        "London",
+        "Los Angeles|LA",
+        "Tokyo",
+        "Beijing"
+      ],
+      "medium": [
+        "Athens",
+        "Rio de Janeiro|Rio",
+        "Atlanta",
+        "Sydney",
+        "Barcelona",
+        "Berlin"
+      ],
+      "rare": [
+        "Rome",
+        "Moscow",
+        "Seoul",
+        "Montreal",
+        "Munich",
+        "Mexico City",
+        "Melbourne",
+        "St. Louis|Saint Louis",
+        "Stockholm",
+        "Amsterdam",
+        "Helsinki"
+      ],
+      "one_in_a_krillion": [
+        "Antwerp"
+      ],
+      "fun_fact": "London was the first city to host the Summer Games three times."
+    }
+  },
+  {
+    "id": "college-greek-letters",
+    "category": "college",
+    "question": "Name a letter of the Greek alphabet",
+    "source": "Greek alphabet",
+    "answers": {
+      "common": [
+        "Alpha",
+        "Beta",
+        "Gamma",
+        "Delta",
+        "Sigma",
+        "Omega"
+      ],
+      "medium": [
+        "Epsilon",
+        "Theta",
+        "Lambda",
+        "Mu",
+        "Pi",
+        "Phi"
+      ],
+      "rare": [
+        "Zeta",
+        "Eta",
+        "Iota",
+        "Kappa",
+        "Nu",
+        "Xi",
+        "Omicron",
+        "Rho",
+        "Tau",
+        "Chi",
+        "Psi"
+      ],
+      "one_in_a_krillion": [
+        "Upsilon"
+      ],
+      "fun_fact": "The word \"alphabet\" comes from alpha and beta."
+    }
+  },
+  {
+    "id": "screen-james-bond",
+    "category": "screen",
+    "question": "Name an actor who has played James Bond in a released Eon film",
+    "source": "007.com",
+    "answers": {
+      "common": [
+        "Daniel Craig|Craig",
+        "Pierce Brosnan|Brosnan",
+        "Sean Connery|Connery"
+      ],
+      "medium": [
+        "Roger Moore|Moore"
+      ],
+      "rare": [
+        "Timothy Dalton|Dalton"
+      ],
+      "one_in_a_krillion": [
+        "George Lazenby|Lazenby"
+      ],
+      "fun_fact": "George Lazenby played Bond only once, in On Her Majesty's Secret Service."
+    }
+  },
+  {
+    "id": "screen-pixar-movies",
+    "category": "screen",
+    "question": "Name a Pixar movie",
+    "source": "Pixar feature films through Toy Story 5 (2026)",
+    "answers": {
+      "common": [
+        "Toy Story",
+        "Finding Nemo|Nemo",
+        "Up",
+        "Cars",
+        "Monsters, Inc.|Monsters Inc|Monsters Incorporated",
+        "The Incredibles|Incredibles",
+        "Inside Out",
+        "Coco",
+        "Ratatouille",
+        "WALL-E",
+        "Toy Story 2",
+        "Toy Story 3"
+      ],
+      "medium": [
+        "Monsters University",
+        "Finding Dory|Dory",
+        "Incredibles 2",
+        "Toy Story 4",
+        "Toy Story 5",
+        "Inside Out 2",
+        "Brave",
+        "Soul",
+        "Luca",
+        "Turning Red"
+      ],
+      "rare": [
+        "A Bug's Life|Bugs Life",
+        "Cars 2",
+        "Cars 3",
+        "Onward",
+        "Lightyear",
+        "Elemental",
+        "Elio",
+        "Hoppers"
+      ],
+      "one_in_a_krillion": [
+        "The Good Dinosaur|Good Dinosaur"
+      ],
+      "fun_fact": "Toy Story was the first fully computer-animated feature film."
+    }
+  },
+  {
+    "id": "geo-capitals-vowel-b",
+    "category": "geography",
+    "question": "Name a U.S. state capital that starts with a vowel or the letter B",
+    "source": "US state capitals",
+    "answers": {
+      "common": [
+        "Boston",
+        "Atlanta",
+        "Austin"
+      ],
+      "medium": [
+        "Indianapolis|Indy",
+        "Oklahoma City|OKC",
+        "Boise",
+        "Baton Rouge"
+      ],
+      "rare": [
+        "Albany",
+        "Annapolis",
+        "Olympia",
+        "Bismarck"
+      ],
+      "one_in_a_krillion": [
+        "Augusta"
+      ],
+      "fun_fact": "Augusta is the capital of Maine, not just a golf town in Georgia."
+    }
+  },
+  {
+    "id": "geo-equator-countries",
+    "category": "geography",
+    "question": "Name a country the Equator passes through",
+    "source": "World map",
+    "answers": {
+      "common": [
+        "Brazil|Brasil",
+        "Ecuador",
+        "Kenya",
+        "Colombia"
+      ],
+      "medium": [
+        "Indonesia",
+        "Uganda",
+        "Democratic Republic of the Congo|DRC|DR Congo"
+      ],
+      "rare": [
+        "Somalia",
+        "Gabon",
+        "Republic of the Congo|Congo|Congo Brazzaville",
+        "Maldives|The Maldives",
+        "Sao Tome and Principe|Sao Tome|São Tomé and Príncipe"
+      ],
+      "one_in_a_krillion": [
+        "Kiribati"
+      ],
+      "fun_fact": "Ecuador is named after the Equator."
+    }
+  },
+  {
+    "id": "music-wu-tang",
+    "category": "music",
+    "question": "Name a member of the Wu-Tang Clan",
+    "source": "Official members, including the late Ol' Dirty Bastard",
+    "answers": {
+      "common": [
+        "Method Man|Meth",
+        "RZA",
+        "Ghostface Killah|Ghostface",
+        "Ol' Dirty Bastard|ODB"
+      ],
+      "medium": [
+        "GZA|The Genius",
+        "Raekwon"
+      ],
+      "rare": [
+        "Inspectah Deck|Inspector Deck",
+        "U-God",
+        "Cappadonna"
+      ],
+      "one_in_a_krillion": [
+        "Masta Killa|Master Killer"
+      ],
+      "fun_fact": "Cappadonna became an official member years after the group formed."
+    }
+  },
+  {
+    "id": "music-thriller-songs",
+    "category": "music",
+    "question": "Name a song on Michael Jackson's Thriller",
+    "source": "Original 1982 track list",
+    "answers": {
+      "common": [
+        "Thriller",
+        "Billie Jean",
+        "Beat It"
+      ],
+      "medium": [
+        "Wanna Be Startin' Somethin'|Wanna Be Starting Something",
+        "P.Y.T.|PYT|Pretty Young Thing",
+        "The Girl Is Mine|Girl Is Mine",
+        "Human Nature"
+      ],
+      "rare": [
+        "Baby Be Mine"
+      ],
+      "one_in_a_krillion": [
+        "The Lady in My Life|Lady in My Life"
+      ],
+      "fun_fact": "Paul McCartney sings with Michael Jackson on The Girl Is Mine."
+    }
+  },
+  {
+    "id": "sports-no-title",
+    "category": "sports",
+    "question": "Name an MLB or NBA team that has never won a World Series or NBA Championship",
+    "source": "MLB and NBA champions through the 2026 seasons",
+    "answers": {
+      "common": [
+        "Suns|Phoenix Suns",
+        "Padres|San Diego Padres",
+        "Clippers|Los Angeles Clippers"
+      ],
+      "medium": [
+        "Jazz|Utah Jazz",
+        "Pacers|Indiana Pacers",
+        "Timberwolves|Minnesota Timberwolves",
+        "Hornets|Charlotte Hornets",
+        "Rockies|Colorado Rockies",
+        "Nets|Brooklyn Nets"
+      ],
+      "rare": [
+        "Grizzlies|Memphis Grizzlies",
+        "Pelicans|New Orleans Pelicans",
+        "Magic|Orlando Magic",
+        "Rays|Tampa Bay Rays"
+      ],
+      "one_in_a_krillion": [
+        "Mariners|Seattle Mariners"
+      ],
+      "fun_fact": "The Mariners are the only MLB team that has never played in a World Series."
+    }
+  },
+  {
+    "id": "sports-tennis-no1",
+    "category": "sports",
+    "question": "Name a man who has been ranked world No. 1 in tennis singles since 2000",
+    "source": "ATP rankings through December 2026",
+    "answers": {
+      "common": [
+        "Roger Federer|Federer",
+        "Rafael Nadal|Nadal|Rafa",
+        "Novak Djokovic|Djokovic"
+      ],
+      "medium": [
+        "Carlos Alcaraz|Alcaraz",
+        "Jannik Sinner|Sinner",
+        "Andy Murray|Murray",
+        "Andy Roddick|Roddick",
+        "Andre Agassi|Agassi"
+      ],
+      "rare": [
+        "Pete Sampras|Sampras",
+        "Daniil Medvedev|Medvedev",
+        "Alexander Zverev|Zverev",
+        "Lleyton Hewitt|Hewitt",
+        "Marat Safin|Safin",
+        "Gustavo Kuerten|Kuerten|Guga"
+      ],
+      "one_in_a_krillion": [
+        "Juan Carlos Ferrero|Ferrero"
+      ],
+      "fun_fact": "Alexander Zverev first reached No. 1 in November 2026."
+    }
+  },
+  {
+    "id": "college-monopoly",
+    "category": "college",
+    "question": "Name a property color set or railroad in Monopoly",
+    "source": "Classic US Monopoly board",
+    "answers": {
+      "common": [
+        "Dark Blue|Blue",
+        "Green",
+        "Red",
+        "Yellow",
+        "Orange"
+      ],
+      "medium": [
+        "Light Blue",
+        "Brown",
+        "Pink|Purple|Magenta",
+        "Reading Railroad|Reading"
+      ],
+      "rare": [
+        "Pennsylvania Railroad|Pennsylvania",
+        "B&O Railroad|B&O|B and O"
+      ],
+      "one_in_a_krillion": [
+        "Short Line|Short Line Railroad"
+      ],
+      "fun_fact": "The railroad cards cost $200 each."
+    }
+  },
+  {
+    "id": "college-long-island",
+    "category": "college",
+    "question": "Name an ingredient in a Long Island Iced Tea",
+    "source": "International Bartenders Association recipe",
+    "answers": {
+      "common": [
+        "Vodka",
+        "Rum|White Rum",
+        "Tequila",
+        "Gin"
+      ],
+      "medium": [
+        "Cola|Coke|Coca Cola",
+        "Lemon Juice|Lemon"
+      ],
+      "rare": [
+        "Triple Sec|Cointreau|Orange Liqueur"
+      ],
+      "one_in_a_krillion": [
+        "Simple Syrup|Sugar Syrup|Syrup"
+      ],
+      "fun_fact": "A classic Long Island Iced Tea contains no tea."
+    }
+  },
+  {
+    "id": "music-1989-songs",
+    "category": "music",
+    "question": "Name a song on Taylor Swift's 1989 (standard edition)",
+    "source": "Original 2014 track list",
+    "answers": {
+      "common": [
+        "Shake It Off",
+        "Blank Space",
+        "Style",
+        "Bad Blood"
+      ],
+      "medium": [
+        "Wildest Dreams",
+        "Welcome to New York",
+        "Out of the Woods"
+      ],
+      "rare": [
+        "All You Had to Do Was Stay",
+        "I Wish You Would",
+        "How You Get the Girl",
+        "I Know Places",
+        "Clean"
+      ],
+      "one_in_a_krillion": [
+        "This Love"
+      ],
+      "fun_fact": "1989 won the Grammy for Album of the Year."
+    }
+  },
+  {
+    "id": "music-halftime-headliners",
+    "category": "music",
+    "question": "Name an artist who headlined the Super Bowl halftime show from 2010 to 2026",
+    "source": "Billed headliners, not guests",
+    "answers": {
+      "common": [
+        "Kendrick Lamar|Kendrick",
+        "Rihanna",
+        "Usher",
+        "Beyoncé|Beyonce",
+        "Lady Gaga|Gaga",
+        "Bad Bunny"
+      ],
+      "medium": [
+        "The Weeknd",
+        "Shakira",
+        "Katy Perry",
+        "Bruno Mars",
+        "Eminem",
+        "Dr. Dre|Dre",
+        "Snoop Dogg|Snoop"
+      ],
+      "rare": [
+        "Jennifer Lopez|J Lo",
+        "Maroon 5",
+        "Justin Timberlake|Timberlake",
+        "Coldplay",
+        "Madonna",
+        "The Who",
+        "Mary J. Blige|Mary J"
+      ],
+      "one_in_a_krillion": [
+        "The Black Eyed Peas|Black Eyed Peas"
+      ],
+      "fun_fact": "Bad Bunny was a guest in 2020 before headlining in 2026."
+    }
+  },
+  {
+    "id": "sports-no-super-bowl",
+    "category": "sports",
+    "question": "Name an NFL team that has never won a Super Bowl",
+    "source": "Super Bowls through February 2026",
+    "answers": {
+      "common": [
+        "Lions|Detroit Lions",
+        "Browns|Cleveland Browns",
+        "Bills|Buffalo Bills"
+      ],
+      "medium": [
+        "Bengals|Cincinnati Bengals",
+        "Vikings|Minnesota Vikings",
+        "Falcons|Atlanta Falcons",
+        "Cardinals|Arizona Cardinals"
+      ],
+      "rare": [
+        "Panthers|Carolina Panthers",
+        "Jaguars|Jacksonville Jaguars",
+        "Titans|Tennessee Titans",
+        "Chargers|Los Angeles Chargers"
+      ],
+      "one_in_a_krillion": [
+        "Texans|Houston Texans"
+      ],
+      "fun_fact": "The Bills lost four Super Bowls in a row."
+    }
+  },
+  {
+    "id": "sports-f1-champions",
+    "category": "sports",
+    "question": "Name a driver who has won a Formula 1 Drivers' Championship since 2000",
+    "source": "Champions 2000 through 2026",
+    "answers": {
+      "common": [
+        "Lewis Hamilton|Hamilton",
+        "Max Verstappen|Verstappen",
+        "Michael Schumacher|Schumacher"
+      ],
+      "medium": [
+        "Lando Norris|Norris",
+        "Fernando Alonso|Alonso",
+        "Sebastian Vettel|Vettel"
+      ],
+      "rare": [
+        "Kimi Räikkönen|Kimi Raikkonen|Raikkonen|Räikkönen",
+        "Nico Rosberg|Rosberg",
+        "Kimi Antonelli|Antonelli"
+      ],
+      "one_in_a_krillion": [
+        "Jenson Button|Button"
+      ],
+      "fun_fact": "Kimi Antonelli became the youngest champion in 2026, at age 20."
+    }
+  },
+  {
+    "id": "geo-vowel-countries",
+    "category": "geography",
+    "question": "Name a country that starts and ends with a vowel",
+    "source": "UN member states, English names",
+    "answers": {
+      "common": [
+        "Australia",
+        "Argentina",
+        "India",
+        "Austria"
+      ],
+      "medium": [
+        "Indonesia",
+        "Albania",
+        "Algeria",
+        "Ukraine",
+        "Uganda",
+        "Ethiopia"
+      ],
+      "rare": [
+        "Andorra",
+        "Angola",
+        "Armenia",
+        "Equatorial Guinea",
+        "Eritrea",
+        "Estonia",
+        "Eswatini"
+      ],
+      "one_in_a_krillion": [
+        "Antigua and Barbuda|Antigua"
+      ],
+      "fun_fact": "Eswatini was called Swaziland until 2018."
+    }
+  },
+  {
+    "id": "geo-mississippi-states",
+    "category": "geography",
+    "question": "Name a U.S. state that the Mississippi River touches",
+    "source": "US map",
+    "answers": {
+      "common": [
+        "Mississippi",
+        "Louisiana",
+        "Missouri",
+        "Minnesota"
+      ],
+      "medium": [
+        "Illinois",
+        "Tennessee",
+        "Iowa"
+      ],
+      "rare": [
+        "Arkansas",
+        "Kentucky"
+      ],
+      "one_in_a_krillion": [
+        "Wisconsin"
+      ],
+      "fun_fact": "The Mississippi River starts at Lake Itasca in Minnesota."
+    }
+  },
+  {
+    "id": "screen-shark-tank",
+    "category": "screen",
+    "question": "Name a main Shark on the US show Shark Tank",
+    "source": "Main cast through 2026",
+    "answers": {
+      "common": [
+        "Mark Cuban|Cuban",
+        "Kevin O'Leary|O'Leary|Mr. Wonderful",
+        "Lori Greiner|Lori|Greiner",
+        "Barbara Corcoran|Barbara|Corcoran"
+      ],
+      "medium": [
+        "Daymond John|Daymond",
+        "Robert Herjavec|Robert|Herjavec"
+      ],
+      "rare": [
+        "Daniel Lubetzky|Lubetzky",
+        "Kendra Scott",
+        "Rashaun Williams"
+      ],
+      "one_in_a_krillion": [
+        "Kevin Harrington|Harrington"
+      ],
+      "fun_fact": "Kevin Harrington was one of the original Sharks."
+    }
+  },
+  {
+    "id": "screen-mcu-phase-1-2",
+    "category": "screen",
+    "question": "Name a movie from Phase One or Two of the Marvel Cinematic Universe",
+    "source": "marvel.com",
+    "answers": {
+      "common": [
+        "Iron Man",
+        "The Avengers|Avengers",
+        "Captain America: The First Avenger|The First Avenger",
+        "Thor"
+      ],
+      "medium": [
+        "Iron Man 2",
+        "Iron Man 3",
+        "Guardians of the Galaxy",
+        "Avengers: Age of Ultron|Age of Ultron",
+        "Captain America: The Winter Soldier|Winter Soldier"
+      ],
+      "rare": [
+        "Thor: The Dark World|The Dark World|Thor 2",
+        "Ant-Man"
+      ],
+      "one_in_a_krillion": [
+        "The Incredible Hulk|Incredible Hulk"
+      ],
+      "fun_fact": "Phase Two ended with Ant-Man."
+    }
+  },
+  {
+    "id": "college-paper-money",
+    "category": "college",
+    "question": "Name a U.S. president pictured on paper money in circulation",
+    "source": "uscurrency.gov",
+    "answers": {
+      "common": [
+        "George Washington|Washington",
+        "Abraham Lincoln|Lincoln"
+      ],
+      "medium": [
+        "Andrew Jackson|Jackson"
+      ],
+      "rare": [
+        "Thomas Jefferson|Jefferson"
+      ],
+      "one_in_a_krillion": [
+        "Ulysses S. Grant|Grant|Ulysses Grant"
+      ],
+      "fun_fact": "Benjamin Franklin is on the $100 bill but was never president."
     }
   }
 ]

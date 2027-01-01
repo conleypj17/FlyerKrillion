@@ -1,7 +1,7 @@
 {
   "name": "rare-flyer-server",
   "type": "module",
-  "scripts": { "start": "node server.js" },
+  "scripts": { "start": "node server.js", "test": "node --test", "validate": "node validate.js", "misses": "node misses.js" },
   "dependencies": {
     "bcryptjs": "^3.0.2",
     "express": "^5.1.0",

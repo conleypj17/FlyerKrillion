@@ -117,7 +117,6 @@ label { display:block; font-weight:700; }
 .dawg { display:inline-block; background:var(--red); color:#fff; border:2px solid var(--navy); border-radius:999px; padding:0 10px; font:14px var(--display); transform:rotate(-3deg); }
 .ranks { list-style:none; padding:0; display:flex; flex-wrap:wrap; justify-content:center; gap:18px; }
 .ranks b { display:block; font:26px var(--display); color:var(--red); }
-
 /* Phones (the laptop layout above is unchanged) */
 @media (max-width:640px) {
   body { font-size:16px; }

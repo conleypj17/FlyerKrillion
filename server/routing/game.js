@@ -51,7 +51,6 @@ async function trackFinish(key, count) {
 router.get('/leaderboards', async (req, res) => {
   res.json(await leaderboards(req.userId, today()));
 });
-
 router.get('/today', async (req, res) => {
   const day = today();
   const count = (await todaysPrompts(day)).length;

@@ -17,5 +17,7 @@ COPY server/ ./
 COPY --from=client-build /app/client/dist ./public
 
 ENV NODE_ENV=production
+ARG APP_VERSION=dev
+ENV APP_VERSION=$APP_VERSION
 EXPOSE 3000
 CMD ["node", "server.js"]

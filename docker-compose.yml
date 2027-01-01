@@ -11,6 +11,7 @@ services:
     build: .
     ports: ["3000:3000"]
     environment:
+      DEPLOYMENT_NAME: local
       MONGO_URI: mongodb://mongo:27017/rareflyer
       JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env}
     depends_on:

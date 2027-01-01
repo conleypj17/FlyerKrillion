@@ -1,4 +1,4 @@
-import { normalize } from './scoring.js';
+import { matchKey } from './scoring.js';
 
 // Edit distance where swapping two neighbouring letters counts as one edit
 function distance(a, b) {
@@ -16,10 +16,10 @@ function distance(a, b) {
 }
 
 // Typo fixes only: the typed text must be close to a real answer or nickname
-export function suggest(text, answers) {
-  const typed = normalize(text);
+export function suggest(text, answers, ignore = []) {
+  const typed = matchKey(text, ignore);
   if (typed.length < 3) return [];
-  const names = answers.flatMap(a => [a.text, ...a.aliases].map(n => [normalize(n), a.text]));
+  const names = answers.flatMap(a => [a.text, ...a.aliases].map(n => [matchKey(n, ignore), a.text]));
   if (names.some(([n]) => n === typed)) return []; // already a valid answer
 
   const limit = typed.length >= 8 ? 2 : 1; // allowed edits

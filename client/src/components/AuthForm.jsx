@@ -23,7 +23,7 @@ export default function AuthForm({ onAuth }) {
         <h2>Check in for today’s flight</h2>
         <p>Log in or create an account to board.</p>
         <form onSubmit={submit}>
-          <label>Username <input name="username" autoComplete="username" required /></label>
+          <label>Username <input name="username" autoComplete="username" autoCapitalize="none" autoCorrect="off" required /></label>
           <label>Password <input name="password" type="password" autoComplete="current-password" required /></label>
           <div className="actions">
             <button className="btn" value="login">Log in</button>
